@@ -1,0 +1,130 @@
+@import "resets.css";
+@import "fonts.css";
+
+:root {
+
+    font-size: 16px;
+
+    /*farben*/
+    --bg-color: #F5F5F8;
+    --text-color: #1E1E1E;
+    --text-color-contrast: #EAEAEA;
+    --primary: #8DA6FF;
+    --secondary: #ff709d;
+    --accent: #0fb082;
+    --contrast: #0D1117;
+    --surface: #EDEDF0;
+
+    /*abstände*/
+    --ga-large: 2rem;
+    --ga-medium: 2rem;
+    --ga-small: 0.5rem;
+
+    /*schriften*/
+    --f-title: 300 4rem/120% 'BitcountGrid', sans-serif;
+    --f-logo: 500 2.5rem/150% 'BitcountGrid', sans-serif;
+}
+
+
+[data-theme="dark"] {
+    --bg-color: #121216;
+    --text-color: #EAEAEA;
+    --text-color-contrast: #1E1E1E;
+    --primary: #4452FF;
+    --secondary: #FF3C7E;
+    --accent: #6BEFC6;
+    --contrast: #E5E7EB;
+    --surface: #33353e;
+}
+
+body {
+    display: flex;
+    background-color: var(--bg-color);
+    font-family: sans-serif;
+    color: var(--text-color);
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.topnav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--contrast);
+    opacity: 0.9;
+    color: var(--text-color-contrast);
+    padding: var(--ga-small) var(--ga-large);
+    border-bottom: 1px solid var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(4px);
+
+    .menu {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 50px;
+
+    }
+
+    .logo {
+        font-weight: bold;
+        font-size: var(--ga-large);
+        font: var(--f-logo);
+    }
+
+    ul {
+        display: flex;
+        list-style: none;
+        gap: var(--ga-medium);
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+
+            &:hover {
+                color: var(--secondary);
+            }
+
+            &.active {
+                font-weight: bold;
+                border-bottom: 2px solid var(--primary);
+            }
+
+            &.active:hover {
+                border-bottom: 2px solid var(--secondary);
+            }
+        }
+    }
+}
+
+.hero {
+    width: 100%;
+    height: 50vh;
+    overflow: clip;
+    position: relative;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    div {
+        display: flex;
+        position: absolute;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+
+        h1 {
+            font: var(--f-title);
+            color: #fff9b8;
+            text-align: center;
+        }
+    }
+}
