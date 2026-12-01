@@ -6,125 +6,142 @@
     font-size: 16px;
 
     /*farben*/
-    --bg-color: #F5F5F8;
-    --text-color: #1E1E1E;
-    --text-color-contrast: #EAEAEA;
-    --primary: #8DA6FF;
-    --secondary: #ff709d;
-    --accent: #0fb082;
-    --contrast: #0D1117;
-    --surface: #EDEDF0;
+    --primary-dark-color: #142A3D;
+    --primary-light-color: #8BABC5;
+    --background-color: #FDFBF3;
+    --volleyball-vektro-color: #D8E6F3;
+    --technik-box-color: #0D1117;
+    --technik-text-color: #D0E1F1;
+    --background-text-color: #FDFBF3;
+    --primary-box-color: #8BABC5;
+    --white-color: #FFFFFF;
+    --black-to-white: #000000;
 
     /*abstände*/
     --ga-large: 2rem;
     --ga-medium: 2rem;
     --ga-small: 0.5rem;
+    --ls-titel: 0.05em; /*abstand für grosse Titel*/
 
     /*schriften*/
-    --f-title: 300 4rem/120% 'BitcountGrid', sans-serif;
-    --f-logo: 500 2.5rem/150% 'BitcountGrid', sans-serif;
+    --f-logo: 900 50px 'Psilograph', sans-serif;
+    --f-titel: 900 44.7cqi 'Psilograph', sans-serif; /*clamp für min max und optimale grösse*/
+    --f-menu: 400 30px 'Inter', sans-serif;
+    --f-heading-1: 400 90px 'Inter', sans-serif;
+    --f-heading-2: 400 48px 'Inter', sans-serif;
+    --f-heading-3: 400 32px 'Inter', sans-serif;
+    --f-paragraph: 400 22px 'Inter', sans-serif;
 }
 
 
 [data-theme="dark"] {
-    --bg-color: #121216;
-    --text-color: #EAEAEA;
-    --text-color-contrast: #1E1E1E;
-    --primary: #4452FF;
-    --secondary: #FF3C7E;
-    --accent: #6BEFC6;
-    --contrast: #E5E7EB;
-    --surface: #33353e;
+    --primary-dark-color: #FDFBF3;
+    --primary-light-color: #142A3D;
+    --background-color: #142A3D;
+    --volleyball-vektro-color: #314A5F;
+    --technik-box-color: #8BABC5;
+    --technik-text-color: #000000;
+    --background-text-color: #FDFBF3;
+    --primary-box-color: #FDFBF3;
+    --white-color: #FFFFFF;
+    --black-to-white: #FFFFFF;
 }
 
-body {
+body { /*hintergrund der website*/
     display: flex;
-    background-color: var(--bg-color);
+    background-color: var(--background-color);
     font-family: sans-serif;
-    color: var(--text-color);
+    color: var(--primary-dark-color);
     flex-direction: column;
     min-height: 100vh;
 }
 
-.topnav {
+.topnav { /*Menubar*/
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
-    align-items: center;
-    background: var(--contrast);
-    opacity: 0.9;
-    color: var(--text-color-contrast);
-    padding: var(--ga-small) var(--ga-large);
-    border-bottom: 1px solid var(--surface);
+    background: var(--primary-light-color);
+    color: var(--white-color);
+    padding-top: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 0.5rem;
+    padding-left: 5vw;
     position: sticky;
     top: 0;
     z-index: 100;
-    backdrop-filter: blur(4px);
 
-    .menu {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 50px;
-
-    }
-
-    .logo {
+    .logo { /*Volleyball Homebutton*/
         font-weight: bold;
-        font-size: var(--ga-large);
         font: var(--f-logo);
+        letter-spacing: 0.04em;;
     }
 
-    ul {
+    ul { /*übermich und kontakt*/
         display: flex;
         list-style: none;
+        align-items: center;
         gap: var(--ga-medium);
 
         a {
             text-decoration: none;
-            color: var(--primary);
+            color: var(--white-color);
 
             &:hover {
-                color: var(--secondary);
+                color: var(--primary-dark-color);
             }
 
             &.active {
                 font-weight: bold;
-                border-bottom: 2px solid var(--primary);
+                border-bottom: 2px solid var(--white-color);
             }
 
             &.active:hover {
-                border-bottom: 2px solid var(--secondary);
+                border-bottom: 2px solid var(--primary-dark-color);
             }
         }
     }
 }
 
-.hero {
-    width: 100%;
-    height: 50vh;
-    overflow: clip;
+.volleyballtitel {
+    text-align: center;
     position: relative;
+    background: var(--primary-light-color);
+    color: var(--white-color);
+    min-height: calc(100svh - 100px); /*grösse fürs Element*/
+}
 
-    img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
+.schriftimtitel {
+    width: 90vw; /*hat auf beiden seiten immer 5vw platz bis es max grösse erreicht dann bleibt es gleich*/
+    max-width: 1200px; /*schriftgrösse ist davon abhängig wenn die grösser wird dann auch die schriftgrösse*/
+    margin: auto;
+    container-type: inline-size;
+
+    h1 {
+        white-space: nowrap;
+        font: var(--f-titel);
+        letter-spacing: var(--ls-titel);
+    }
+}
+
+
+.titelbild {
+    position: absolute; /* liegt frei im header */
+    bottom: 0; /* steht unten */
+    left: 50%; /* vertikal mittig */
+    transform: translateX(-50%); /* horizontal mittig */
+    width: 60vw;
+    max-width: 800px;
+    max-height: 60vh;
+    object-fit: contain;
+    z-index: 1; /* bild liegt vor dem Text */
+}
+
+@media (orientation: portrait) {
+    /*ist dafür, dass es auf desktop bildschirmfüllend ist und auf hand nicht*/
+    .volleyballtitel {
+        min-height: auto;
     }
 
-    div {
-        display: flex;
-        position: absolute;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-        height: 100%;
-
-        h1 {
-            font: var(--f-title);
-            color: #fff9b8;
-            text-align: center;
-        }
+    .titelbild {
+        height: 40vw;
     }
 }
