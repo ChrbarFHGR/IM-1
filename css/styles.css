@@ -61,10 +61,7 @@ body { /*hintergrund der website*/
     justify-content: space-between;
     background: var(--primary-light-color);
     color: var(--white-color);
-    padding-top: 2rem;
-    padding-right: 2rem;
-    padding-bottom: 0.5rem;
-    padding-left: 5vw;
+    padding: 2rem 2rem 0.5rem 5vw;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -101,7 +98,7 @@ body { /*hintergrund der website*/
     }
 }
 
-.volleyballtitel {
+.ballmitschrift {
     text-align: center;
     position: relative;
     background: var(--primary-light-color);
@@ -109,7 +106,7 @@ body { /*hintergrund der website*/
     min-height: calc(100svh - 100px); /*grösse fürs Element*/
 }
 
-.schriftimtitel {
+.volleyballgross {
     width: 90vw; /*hat auf beiden seiten immer 5vw platz bis es max grösse erreicht dann bleibt es gleich*/
     max-width: 1200px; /*schriftgrösse ist davon abhängig wenn die grösser wird dann auch die schriftgrösse*/
     margin: auto;
