@@ -25,7 +25,7 @@
 
     /*schriften*/
     --f-logo: 900 50px 'Psilograph', sans-serif;
-    --f-titel: 900 44.7cqi 'Psilograph', sans-serif; /*clamp für min max und optimale grösse*/
+    --f-titel: 900 44.7cqi 'Psilograph', sans-serif; /*cqi=!!!!!*/
     --f-menu: 400 30px 'Inter', sans-serif;
     --f-heading-1: 400 90px 'Inter', sans-serif;
     --f-heading-2: 400 48px 'Inter', sans-serif;
@@ -133,8 +133,8 @@ body { /*hintergrund der website*/
 }
 
 @media (orientation: portrait) {
-    /*ist dafür, dass es auf desktop bildschirmfüllend ist und auf hand nicht*/
-    .volleyballtitel {
+    /*ist dafür, dass es auf desktop bildschirmfüllend ist und auf handy nicht*/
+    .ballmitschrift {
         min-height: auto;
     }
 
