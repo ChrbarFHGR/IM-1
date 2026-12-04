@@ -18,19 +18,18 @@
     --black-to-white: #000000;
 
     /*abstände*/
-    --ga-large: 2rem;
-    --ga-medium: 2rem;
-    --ga-small: 0.5rem;
-    --ls-titel: 0.05em; /*abstand für grosse Titel*/
+    --ga-large: clamp(2rem, 5vw, 5rem);
+    --ga-medium: clamp(1rem, 3vw, 4rem);
+    --ga-small: clamp(0.5rem, 1vw, 2rem);
+    --ls-titel: 0.05em; /* Buchstaben Abstand für grosse Titel*/
 
     /*schriften*/
     --f-logo: 900 50px 'Psilograph', sans-serif;
-    --f-titel: 900 44.7cqi 'Psilograph', sans-serif; /*cqi=!!!!!*/
+    --f-titel: 900 44.7cqi 'Psilograph', sans-serif; /*cqi= an containtergrösse angepasst*/
     --f-menu: 400 30px 'Inter', sans-serif;
-    --f-heading-1: 400 90px 'Inter', sans-serif;
-    --f-heading-2: 400 48px 'Inter', sans-serif;
-    --f-heading-3: 400 32px 'Inter', sans-serif;
-    --f-paragraph: 400 22px 'Inter', sans-serif;
+    --f-heading-2: 700 clamp(2.5rem, 6vw, 80px) 'Inter', sans-serif; /*clamps für handy*/
+    --f-heading-3: 700 clamp(1.75rem, 3vw, 42px) 'Inter', sans-serif;
+    --f-paragraph: 400 clamp(1rem, 1.5vw, 22px) 'Inter', sans-serif;
 }
 
 
@@ -51,7 +50,6 @@ body { /*hintergrund der website*/
     display: flex;
     background-color: var(--background-color);
     font-family: sans-serif;
-    color: var(--primary-dark-color);
     flex-direction: column;
     min-height: 100vh;
 }
@@ -61,10 +59,7 @@ body { /*hintergrund der website*/
     justify-content: space-between;
     background: var(--primary-light-color);
     color: var(--white-color);
-    padding: 2rem 2rem 0.5rem 5vw;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    padding: 3rem 2rem 0.5rem 5vw;
 
     .logo { /*Volleyball Homebutton*/
         font-weight: bold;
@@ -76,22 +71,23 @@ body { /*hintergrund der website*/
         display: flex;
         list-style: none;
         align-items: center;
-        gap: var(--ga-medium);
+        gap: var(--ga-large);
 
         a {
             text-decoration: none;
             color: var(--white-color);
 
             &:hover {
+                font-weight: bold;
                 color: var(--primary-dark-color);
             }
 
             &.active {
-                font-weight: bold;
                 border-bottom: 2px solid var(--white-color);
             }
 
             &.active:hover {
+                font-weight: bold;
                 border-bottom: 2px solid var(--primary-dark-color);
             }
         }
@@ -99,8 +95,8 @@ body { /*hintergrund der website*/
 }
 
 .ballmitschrift {
-    position: relative;
     text-align: center;
+    position: relative; /*ball bleit immer unten in der mitte*/
     background: var(--primary-light-color);
     color: var(--white-color);
     min-height: calc(100svh - 100px); /*grösse fürs Element*/
@@ -119,6 +115,7 @@ body { /*hintergrund der website*/
     }
 }
 
+/*ende von .topnav*/
 
 .titelbild {
     position: absolute; /* liegt frei im header */
@@ -132,6 +129,114 @@ body { /*hintergrund der website*/
     z-index: 1; /* bild liegt vor dem Text */
 }
 
+/*------------------------------------ende vom header------------------------------------------------*/
+
+.regeln {
+    /* abteil wo die Kartenbox drin liegt, wie zb in einer Tasche -> hier wird das aussehen der Tasche gestylet*/
+    padding: clamp(2rem, 5vw, 6rem); /* abstand zum rand wächst mit aber nur bis 6rem*/
+    max-width: 1600px;
+    margin: 0 auto; /* das karten in der mitte bleiben */
+
+    h2 {
+        font: var(--f-heading-2);
+        padding: var(--ga-medium);
+    }
+}
+
+.regelnplatz {
+    /* abteil wo die Karten drin liegen, wie in einer Kartenbox -> hier wird das aussehen der Box gestylet*/
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 gleich breite Spalten */
+    gap: var(--ga-medium);
+
+
+}
+
+.regelnkarten {
+    /* abteil der Karten -> hier wird die Karte gestylet*/
+    background-color: var(--primary-light-color);
+    border-radius: 12px;
+    overflow: hidden; /*Bild bekommt runde Ecken*/
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.30);
+
+    h3 {
+        color: var(--background-color);
+        font: var(--f-heading-3);
+        padding: var(--ga-small);
+    }
+
+    p {
+        padding: var(--ga-small);
+        color: black;
+        font: var(--f-paragraph);
+    }
+
+    img {
+        width: 100%; /* so breit wie Karte mit text */
+        height: 265px; /* feste Höhe für alle Bilder */
+        object-fit: cover; /* füllt Fläche*/
+        display: block; /* entfernt kleine Lücke unter Bild */
+    }
+}
+
+/*-------------------------------------ende von die Regeln--------------------------------*/
+
+.technik {
+    padding: clamp(2rem, 5vw, 6rem);
+    max-width: 1600px;
+    margin: 0 auto;
+
+
+    h2 {
+        font: var(--f-heading-2);
+        padding: var(--ga-medium);
+    }
+}
+
+.technikplatz {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ga-medium);
+}
+
+.technikkarte {
+    background-color: var(--technik-box-color);
+    display: flex;
+    align-items: center;
+    border-radius: 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.30);
+    container-type: inline-size;
+
+    .techniktext {
+        padding-right: var(--ga-large);
+        flex: 1;
+
+        h3 {
+            color: var(--white-color);
+            font: var(--f-heading-3);
+            padding: var(--ga-small);
+
+        }
+
+        p {
+            padding: var(--ga-small);
+            color: var(--white-color);
+            font: var(--f-paragraph);
+
+        }
+
+    }
+
+    img {
+        margin: clamp(2rem, 4vw, 5rem);
+        width: 45%;
+        flex-shrink: 0;
+        border-radius: 12px;
+    }
+}
+
+/*-------------------------------------ende von die Techniken--------------------------------*/
+
 @media (orientation: portrait) {
     /*ist dafür, dass es auf desktop bildschirmfüllend ist und auf handy nicht*/
     .ballmitschrift {
@@ -140,5 +245,27 @@ body { /*hintergrund der website*/
 
     .titelbild {
         height: 40vw;
+    }
+}
+
+@media (max-width: 768px) {
+    /*media query, regeln gelten nur für alles unter 768px bildschirm*/
+    .regelnplatz {
+        grid-template-columns: 1fr;
+    }
+
+    .technikkarte {
+        flex-direction: column;
+        padding: var(--ga-medium);
+
+        img {
+            width: 100%;
+            height: auto; /* Höhe immer passend zur Breite */
+            margin: 0 0 1rem 0; /* nur unten Abstand zum Text */
+        }
+
+        .techniktext {
+            padding-right: 0;
+        }
     }
 }
