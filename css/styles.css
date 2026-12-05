@@ -64,7 +64,7 @@ body { /*hintergrund der website*/
     .logo { /*Volleyball Homebutton*/
         font-weight: bold;
         font: var(--f-logo);
-        letter-spacing: 0.04em;;
+        letter-spacing: 0.04em;
     }
 
     ul { /*übermich und kontakt*/
@@ -236,6 +236,38 @@ body { /*hintergrund der website*/
 }
 
 /*-------------------------------------ende von die Techniken--------------------------------*/
+/*-------------------------------------ende vom Main-------------------------------------*/
+footer {
+    background-color: var(--primary-light-color);
+    padding: 3rem 5rem 1.5rem;
+
+    a {
+        text-decoration: none;
+        color: var(--white-color);
+
+        &:hover {
+            font-weight: bold;
+            color: var(--primary-dark-color);
+        }
+    }
+}
+
+.footerinfo {
+
+    p {
+        font: var(--f-paragraph);
+        color: var(--white-color);
+    }
+
+    .footerlogo {
+        font: var(--f-logo);
+        letter-spacing: 0.04em;
+    }
+}
+
+.botnav {
+
+}
 
 @media (orientation: portrait) {
     /*ist dafür, dass es auf desktop bildschirmfüllend ist und auf handy nicht*/
