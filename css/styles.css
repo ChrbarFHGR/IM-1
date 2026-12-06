@@ -24,7 +24,7 @@
     --ls-titel: 0.05em; /* Buchstaben Abstand für grosse Titel*/
 
     /*schriften*/
-    --f-logo: 900 50px 'Psilograph', sans-serif;
+    --f-logo: 900 60px 'Psilograph', sans-serif;
     --f-titel: 900 44.7cqi 'Psilograph', sans-serif; /*cqi= an containtergrösse angepasst*/
     --f-menu: 400 30px 'Inter', sans-serif;
     --f-heading-2: 700 clamp(2.5rem, 6vw, 80px) 'Inter', sans-serif; /*clamps für handy*/
@@ -76,6 +76,7 @@ body { /*hintergrund der website*/
         a {
             text-decoration: none;
             color: var(--white-color);
+            font: var(--f-paragraph);
 
             &:hover {
                 font-weight: bold;
@@ -102,11 +103,11 @@ body { /*hintergrund der website*/
     min-height: calc(100svh - 100px); /*grösse fürs Element*/
 }
 
-.volleyballgross {
+.headertitel {
     width: 90vw; /*hat auf beiden seiten immer 5vw platz bis es max grösse erreicht dann bleibt es gleich*/
     max-width: 1200px; /*schriftgrösse ist davon abhängig wenn die grösser wird dann auch die schriftgrösse*/
     margin: auto;
-    container-type: inline-size;
+    container-type: inline-size; /*macht element zu container, children können sich anhand der containerbreite mit cqi daran anpassen anstatt an fesnter grösse vw*/
 
     h1 {
         white-space: nowrap;
@@ -236,38 +237,69 @@ body { /*hintergrund der website*/
 }
 
 /*-------------------------------------ende von die Techniken--------------------------------*/
-/*-------------------------------------ende vom Main-------------------------------------*/
+
+/*-------------------------------------ende vom Main----------------------------------------*/
+
 footer {
     background-color: var(--primary-light-color);
+    color: var(--white-color);
     padding: 3rem 5rem 1.5rem;
-
-    a {
-        text-decoration: none;
-        color: var(--white-color);
-
-        &:hover {
-            font-weight: bold;
-            color: var(--primary-dark-color);
-        }
-    }
+    display: grid;
+    grid-template-columns: 1fr auto; /* links Info, rechts Navigation (so breit wie nötig) */
+    column-gap: var(--ga-large);
+    row-gap: 2rem; /* abstand zwischen oberem teil und Linie */
 }
 
 .footerinfo {
 
     p {
         font: var(--f-paragraph);
-        color: var(--white-color);
     }
 
     .footerlogo {
         font: var(--f-logo);
         letter-spacing: 0.04em;
+        margin-bottom: 1rem;
     }
 }
 
 .botnav {
+    display: flex; /* zwei listen nebeneinander */
+    gap: var(--ga-large);
+
+    ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column; /* Links untereinander */
+        gap: 0.75rem;
+        min-width: 8rem; /* beide spalten gleich breit */
+    }
+
+    a {
+        font: var(--f-paragraph);
+        color: var(--white-color);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--primary-dark-color);
+        }
+    }
 
 }
+
+.footerunten {
+    grid-column: 1 / -1; /* über die ganze breite, enfernt anweisung aus footer */
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--white-color);
+    padding-top: 1.5rem;
+    opacity: 0.8;
+}
+
+/*-------------------------------------ende vom footer--------------------------------------------------*/
+
+/*-------------------------------------Media querys für Handy ansichten--------------------------------*/
 
 @media (orientation: portrait) {
     /*ist dafür, dass es auf desktop bildschirmfüllend ist und auf handy nicht*/
@@ -300,4 +332,8 @@ footer {
             padding-right: 0;
         }
     }
+
+    /*.footer {
+        grid-template-columns: 1fr;
+    }*/
 }
