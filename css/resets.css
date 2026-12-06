@@ -1,12 +1,14 @@
-* {
+* { /*setzt die Standardwerte des Browsers zurück, gitl in allen files*/
     margin: 0 0;
     padding: 0 0;
-    box-sizing: border-box;
+    box-sizing: border-box; /* angegebene Breite schliesst Padding und Rahmen mit ein, ohne border-box ist das Element zb 340px breit (300 + 20 + 20)*/
 }
+
 html {
     scroll-behavior: smooth;
 }
-body {
+
+body { /*schrift wird bei macs etwas feiner und dünner dargestellt*/
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }

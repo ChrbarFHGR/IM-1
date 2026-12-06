@@ -47,22 +47,15 @@
 }
 
 body { /*hintergrund der website*/
-    display: flex;
     background-color: var(--background-color);
-    font-family: sans-serif;
-    flex-direction: column;
-    min-height: 100vh;
 }
 
 .topnav { /*Menubar*/
     display: flex;
-    justify-content: space-between;
     background: var(--primary-light-color);
-    color: var(--white-color);
     padding: 3rem 2rem 0.5rem 5vw;
 
     .logo { /*Volleyball Homebutton*/
-        font-weight: bold;
         font: var(--f-logo);
         letter-spacing: 0.04em;
     }
@@ -82,15 +75,6 @@ body { /*hintergrund der website*/
                 font-weight: bold;
                 color: var(--primary-dark-color);
             }
-
-            &.active {
-                border-bottom: 2px solid var(--white-color);
-            }
-
-            &.active:hover {
-                font-weight: bold;
-                border-bottom: 2px solid var(--primary-dark-color);
-            }
         }
     }
 }
@@ -100,11 +84,11 @@ body { /*hintergrund der website*/
     position: relative; /*ball bleit immer unten in der mitte*/
     background: var(--primary-light-color);
     color: var(--white-color);
-    min-height: calc(100svh - 100px); /*grösse fürs Element*/
+    min-height: calc(100svh - 100px); /*grösse fürs Element, svh für smartphone nichts unter adress oder navileiste ausgeblendet wird*/
 }
 
-.headertitel {
-    width: 90vw; /*hat auf beiden seiten immer 5vw platz bis es max grösse erreicht dann bleibt es gleich*/
+.headertitelvolleyball { /*Titel auf Startseite*/
+    width: 80vw; /*hat auf beiden seiten immer 5vw platz bis es max grösse erreicht dann bleibt es gleich*/
     max-width: 1200px; /*schriftgrösse ist davon abhängig wenn die grösser wird dann auch die schriftgrösse*/
     margin: auto;
     container-type: inline-size; /*macht element zu container, children können sich anhand der containerbreite mit cqi daran anpassen anstatt an fesnter grösse vw*/
@@ -116,17 +100,16 @@ body { /*hintergrund der website*/
     }
 }
 
-/*ende von .topnav*/
 
 .titelbild {
-    position: absolute; /* liegt frei im header */
+    position: absolute; /* nimmt Element aus normalen fluss, anderen Elemente verhalten sich, als gäbe es das Bild nicht*/
     bottom: 0; /* steht unten */
-    left: 50%; /* vertikal mittig */
-    transform: translateX(-50%); /* horizontal mittig */
+    left: 50%; /* linke kante horizontal mittig */
+    transform: translateX(-50%); /* schiebt es wieder zur hälfte zurück */
     width: 60vw;
     max-width: 800px;
     max-height: 60vh;
-    object-fit: contain;
+    object-fit: contain; /* zeigt ganzes Bild */
     z-index: 1; /* bild liegt vor dem Text */
 }
 
@@ -175,7 +158,7 @@ body { /*hintergrund der website*/
     img {
         width: 100%; /* so breit wie Karte mit text */
         height: 265px; /* feste Höhe für alle Bilder */
-        object-fit: cover; /* füllt Fläche*/
+        object-fit: cover; /* füllt Fläche mit bild, schneidet ab*/
         display: block; /* entfernt kleine Lücke unter Bild */
     }
 }
@@ -230,8 +213,8 @@ body { /*hintergrund der website*/
 
     img {
         margin: clamp(2rem, 4vw, 5rem);
-        width: 45%;
-        flex-shrink: 0;
+        width: 45%; /* Bild ist 45 % so breit wie sein Elternelement*/
+        flex-shrink: 0; /*bild schrumpft nicht es bleibt immer 45% vom eltern element*/
         border-radius: 12px;
     }
 }
@@ -288,11 +271,12 @@ footer {
 }
 
 .footerunten {
-    grid-column: 1 / -1; /* über die ganze breite, enfernt anweisung aus footer */
+    grid-column: 1 / -1; /* text eins steht in erster gitterlinie, text zwei in der letzten */
     display: flex;
     justify-content: space-between;
     gap: 1rem;
     border-top: 1px solid var(--white-color);
+    font: var(--f-paragraph);
     padding-top: 1.5rem;
     opacity: 0.8;
 }
@@ -333,7 +317,4 @@ footer {
         }
     }
 
-    /*.footer {
-        grid-template-columns: 1fr;
-    }*/
 }
