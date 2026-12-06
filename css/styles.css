@@ -214,7 +214,6 @@ body { /*hintergrund der website*/
     img {
         margin: clamp(2rem, 4vw, 5rem);
         width: 45%; /* Bild ist 45 % so breit wie sein Elternelement*/
-        flex-shrink: 0; /*bild schrumpft nicht es bleibt immer 45% vom eltern element*/
         border-radius: 12px;
     }
 }
@@ -247,7 +246,7 @@ footer {
 }
 
 .botnav {
-    display: flex; /* zwei listen nebeneinander */
+    display: flex;
     gap: var(--ga-large);
 
     ul {
@@ -298,6 +297,10 @@ footer {
 
 @media (max-width: 768px) {
     /*media query, regeln gelten nur für alles unter 768px bildschirm*/
+    .topnav ul {
+        gap: 1rem;
+    }
+
     .regelnplatz {
         grid-template-columns: 1fr;
     }
@@ -315,6 +318,23 @@ footer {
         .techniktext {
             padding-right: 0;
         }
+    }
+
+    footer {
+        grid-template-columns: minmax(0, 1fr); /* Spalte darf nie breiter als der Footer werden */
+        padding: 2rem 1.5rem 1rem;
+    }
+
+    .botnav {
+        gap: 2rem;
+    }
+
+    .botnav ul {
+        min-width: 0; /* feste Mindestbreite aufheben */
+    }
+
+    .footerunten {
+        flex-direction: column; /* Copyright und Modul untereinander */
     }
 
 }
