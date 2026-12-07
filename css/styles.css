@@ -29,7 +29,7 @@
     --f-menu: 400 30px 'Inter', sans-serif;
     --f-heading-2: 700 clamp(2.5rem, 6vw, 80px) 'Inter', sans-serif; /*clamps für handy*/
     --f-heading-3: 700 clamp(1.75rem, 3vw, 42px) 'Inter', sans-serif;
-    --f-paragraph: 400 clamp(1rem, 1.5vw, 22px) 'Inter', sans-serif;
+    --f-paragraph: 400 clamp(0.75rem, 1.5vw, 22px) 'Inter', sans-serif;
 }
 
 
@@ -135,6 +135,7 @@ body { /*hintergrund der website*/
     h2 {
         font: var(--f-heading-2);
         padding: var(--ga-medium);
+        color: var();
     }
 }
 
@@ -149,7 +150,7 @@ body { /*hintergrund der website*/
 
 .regelnkarten {
     /* abteil der Karten -> hier wird die Karte gestylet*/
-    background-color: var(--primary-light-color);
+    background-color: var(--primary-box-color);
     border-radius: 12px;
     overflow: hidden; /*Bild bekommt runde Ecken*/
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.30);
@@ -301,7 +302,7 @@ footer {
     .impressumtitel {
         min-height: auto;
     }
-    
+
     .titelbild {
         height: 40vw;
     }
