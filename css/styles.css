@@ -79,7 +79,8 @@ body { /*hintergrund der website*/
     }
 }
 
-.ballmitschrift {
+.ballmitschrift,
+.impressumtitel {
     text-align: center;
     position: relative; /*ball bleit immer unten in der mitte*/
     background: var(--primary-light-color);
@@ -97,6 +98,16 @@ body { /*hintergrund der website*/
         white-space: nowrap;
         font: var(--f-titel);
         letter-spacing: var(--ls-titel);
+    }
+}
+
+.impressumtitel {
+    display: flex;
+    justify-content: center; /* horizontal mittig */
+
+    h1 {
+        font-size: 38cqi;
+
     }
 }
 
@@ -286,10 +297,11 @@ footer {
 
 @media (orientation: portrait) {
     /*ist dafür, dass es auf desktop bildschirmfüllend ist und auf handy nicht*/
-    .ballmitschrift {
+    .ballmitschrift,
+    .impressumtitel {
         min-height: auto;
     }
-
+    
     .titelbild {
         height: 40vw;
     }
