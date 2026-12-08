@@ -18,7 +18,7 @@
     --black-to-white: #000000;
 
     /*abstände*/
-    --ga-large: clamp(2rem, 5vw, 5rem);
+    --ga-large: clamp(2rem, 6vw, 7rem);
     --ga-medium: clamp(1rem, 3vw, 4rem);
     --ga-small: clamp(0.5rem, 1vw, 2rem);
     --ls-titel: 0.05em; /* Buchstaben Abstand für grosse Titel*/
@@ -46,14 +46,19 @@
     --black-to-white: #FFFFFF;
 }
 
+header {
+
+    background: var(--primary-light-color);
+}
+
 body { /*hintergrund der website*/
     background-color: var(--background-color);
 }
 
 .topnav { /*Menubar*/
     display: flex;
-    background: var(--primary-light-color);
-    padding: 3rem 2rem 0.5rem 5vw;
+    padding: 3rem 3rem 0.5rem 5vw;
+    justify-content: space-between;
 
     .logo { /*Volleyball Homebutton*/
         font: var(--f-logo);
@@ -77,6 +82,19 @@ body { /*hintergrund der website*/
             }
         }
     }
+
+    #toggle-theme { /*Darkmode Button*/
+        background: none;
+        border: none;
+        color: var(--white-color);
+        font: var(--f-paragraph);
+        cursor: pointer;
+
+        &:hover {
+            color: var(--primary-dark-color);
+            font-weight: bold;
+        }
+    }
 }
 
 .ballmitschrift,
@@ -89,10 +107,10 @@ body { /*hintergrund der website*/
 }
 
 .headertitelvolleyball { /*Titel auf Startseite*/
-    width: 80vw; /*hat auf beiden seiten immer 5vw platz bis es max grösse erreicht dann bleibt es gleich*/
-    max-width: 1200px; /*schriftgrösse ist davon abhängig wenn die grösser wird dann auch die schriftgrösse*/
-    margin: auto;
-    container-type: inline-size; /*macht element zu container, children können sich anhand der containerbreite mit cqi daran anpassen anstatt an fesnter grösse vw*/
+    width: 80vw;
+    max-width: 1200px;
+    margin: auto; /*margin überall gleich gross*/
+    container-type: inline-size;
 
     h1 {
         white-space: nowrap;
@@ -130,12 +148,12 @@ body { /*hintergrund der website*/
     /* abteil wo die Kartenbox drin liegt, wie zb in einer Tasche -> hier wird das aussehen der Tasche gestylet*/
     padding: clamp(2rem, 5vw, 6rem); /* abstand zum rand wächst mit aber nur bis 6rem*/
     max-width: 1600px;
-    margin: 0 auto; /* das karten in der mitte bleiben */
+    margin: auto; /* das karten in der mitte bleiben */
 
     h2 {
         font: var(--f-heading-2);
         padding: var(--ga-medium);
-        color: var();
+        color: var(--primary-dark-color);
     }
 }
 
@@ -170,7 +188,7 @@ body { /*hintergrund der website*/
     img {
         width: 100%; /* so breit wie Karte mit text */
         height: 265px; /* feste Höhe für alle Bilder */
-        object-fit: cover; /* füllt Fläche mit bild, schneidet ab*/
+        object-fit: cover;
         display: block; /* entfernt kleine Lücke unter Bild */
     }
 }
@@ -201,7 +219,6 @@ body { /*hintergrund der website*/
     align-items: center;
     border-radius: 24px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.30);
-    container-type: inline-size;
 
     .techniktext {
         padding-right: var(--ga-large);
@@ -231,6 +248,27 @@ body { /*hintergrund der website*/
 }
 
 /*-------------------------------------ende von die Techniken--------------------------------*/
+.christianbox {
+    display: flex;
+}
+
+.christiantext {
+    h2 {
+        font: var(--f-heading-2);
+        padding: var(--ga-medium);
+        color: var(--primary-dark-color);
+    }
+
+    p {
+        padding-left: var(--ga-medium);
+        font: var(--f-paragraph);
+        color: var(--black-to-white);
+    }
+}
+
+.christianfoto {
+
+}
 
 /*-------------------------------------ende vom Main----------------------------------------*/
 
@@ -266,7 +304,6 @@ footer {
         display: flex;
         flex-direction: column; /* Links untereinander */
         gap: 0.75rem;
-        min-width: 8rem; /* beide spalten gleich breit */
     }
 
     a {
@@ -282,7 +319,7 @@ footer {
 }
 
 .footerunten {
-    grid-column: 1 / -1; /* text eins steht in erster gitterlinie, text zwei in der letzten */
+    grid-column: 1 / -1; /* text 1 ganz rechts zwei links*/
     display: flex;
     justify-content: space-between;
     gap: 1rem;
@@ -294,7 +331,7 @@ footer {
 
 /*-------------------------------------ende vom footer--------------------------------------------------*/
 
-/*-------------------------------------Media querys für Handy ansichten--------------------------------*/
+/*-------------------------------------Media querys für Handyansichten--------------------------------*/
 
 @media (orientation: portrait) {
     /*ist dafür, dass es auf desktop bildschirmfüllend ist und auf handy nicht*/
@@ -304,7 +341,7 @@ footer {
     }
 
     .titelbild {
-        height: 40vw;
+        height: 40vw; /*bild wird kleiner*/
     }
 }
 
@@ -330,6 +367,17 @@ footer {
 
         .techniktext {
             padding-right: 0;
+        }
+    }
+
+    .christianbox {
+        flex-direction: column;
+        padding: var(--ga-medium);
+
+        img {
+            width: 70%;
+            height: auto; /* Höhe immer passend zur Breite */
+            margin: 0 0 1rem 0; /* nur unten Abstand zum Text */
         }
     }
 
