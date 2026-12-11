@@ -6,6 +6,7 @@
     <!--sagt dem Handy, wie breit es die Seite darstellen soll-->
     <title>Über mich</title>
     <link rel="stylesheet" href="../css/styles.css">
+    <script src="../js/theme.js" defer></script>
 </head>
 <body>
 <header>
@@ -21,13 +22,17 @@
             </li>
         </ul>
     </nav>
-    <div class="ballmitschrift">
-        <div class="headertitelvolleyball"><h1>Über mich</h1></div> <!--Grosser übermich Schriftzug-->
+    <div class="ballmitschrift videoheader">
+        <video class="headervideo" autoplay muted loop playsinline
+               poster="../img/headervideoposter.jpg" aria-hidden="true"> <!--screenreader soll es überspringen-->
+            <source src="../video/headervideo.mp4" type="video/mp4">
+        </video>
+        <div class="headertitelvolleyball"><h1>Über mich</h1></div>
     </div>
 </header>
 
 <main>
-    <section>
+    <section> <!--kurzer text über mich plus bild von mir-->
         <article class="christianbox">
             <div class="christiantext">
                 <h2>Christian</h2>
@@ -39,11 +44,74 @@
                     schlage,
                     bin ich gerne draussen in der Natur oder suche den Ausgleich in anderen Sportarten.</p>
             </div>
-            <div class="christianfoto">
+            <div class="christianhintergrund">
                 <img src="../img/ich.png"
                      alt="Das ist ein Bild von mir. Ich habe kurze hellbraune Haare, blaue Augen und bin 1.85m gross."
                      class="christianbild">
             </div>
+        </article>
+    </section>
+
+    <section class="laufbahn"> <!--meine laufbahn-->
+        <h2>Meine Laufbahn</h2>
+        <article class="deranfang">
+            <img src="../img/anfang.png"
+                 alt="Zusehen bin ich mit 12 Jahren. Ich habe ein gelbes Trikot an und hole gerade zum Schlag aus im Volleyballtraining."
+                 class="anfangbild">
+            <div class="deranfangtext">
+                <h3>Der Anfang - 2015</h3>
+                <p>
+                    Angefangen hat alles in der 5. Klasse. Damals kam ein Coach aus dem benachbarten Näfels in unseren
+                    Sportunterricht und spielte mit uns Volleyball. Das hat mich so sehr begeistert, dass ich danach
+                    jeden Dienstag und Samstagmorgen in Näfels ins Training ging. Dort feierte ich auch meinen ersten
+                    Erfolg: Wir wurden Vize-Schweizermeister in der Kategorie U13.
+                </p>
+            </div>
+        </article>
+
+        <article class="tsvjona">
+            <div class="tsvjonatext">
+                <h3>TSV Jona - 2017</h3>
+                <p>
+                    Nach der Primarschule wechselte ich an die Sportschule in Rapperswil und gleichzeitig auch den
+                    Verein, zum TSV Jona. Dank eines gekürzten Stundenplans konnte ich nun siebenmal pro Woche
+                    trainieren. In der Jugendförderung des TSV Jona konnte ich extrem viel lernen und schnell
+                    fortschritte machen. Zudem lernte ich dort viele Freunde kennen, die ich heute noch habe.
+                </p>
+            </div>
+            <img src="../img/tsvjona.png"
+                 alt="NOCHEINFÜLLEN"
+                 class="tsvjonabild">
+        </article>
+
+        <article class="ntzjona">
+            <img src="../img/ntzjona.png"
+                 alt="NOCHEINFÜLLEN"
+                 class="ntzjonabild">
+            <div class="ntzjonatext">
+                <h3>NTZ Jona - 2020</h3>
+                <p>
+                    Nach der Sportschule begann ich eine Lehre als Zeichner in der Fachrichtung Landschaftsarchitektur.
+                    Zur gleichen Zeit wurde ich ins Nationale Trainingszentrum in Jona aufgenommen. Dank eines
+                    Sportlehrvertrags konnte ich weiterhin jeden Tag trainieren. Während der Lehre schaffte ich zudem
+                    den Sprung ins Jugend-Nationalteam und spielte mit ihm an der Jugend-Europameisterschaft.
+                </p>
+            </div>
+        </article>
+
+        <article class="volleynaefels">
+            <div class="volleynaefelstext">
+                <h3>Volley Näfels - 2023</h3>
+                <p>
+                    Seit nun drei Jahren Spiele ich als Profi bei Volley Näfels. Nach den Intensiven Jahren im NTZ
+                    durfte ich mit meinem Ursprungsverein das Debüt in der Höchsten Liga der Schweiz geben. Der Sport
+                    ist seit vielen Jahren zu einem festen Bestandteil in meinem Leben geworden und bereitet mir immer
+                    noch extrem viel Spass.
+                </p>
+            </div>
+            <img src="../img/volleynaefels.png"
+                 alt="NOCHEINFÜLLEN"
+                 class="volleynaefelsbild">
         </article>
     </section>
 
