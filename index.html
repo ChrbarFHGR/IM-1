@@ -7,6 +7,7 @@
     <title>Volleyball</title>
     <link rel="stylesheet" href="./css/styles.css">
     <script src="./js/theme.js" defer></script>
+    <script src="./js/technik.js" defer></script>
 </head>
 <body>
 <header>
@@ -36,7 +37,7 @@
         <h2>Die Regeln</h2>
         <div class="regelnplatz"> <!--Abteil für Karten-->
             <article class="regelnkarten"> <!--einzelne Regel Karte, das Feld-->
-                <img src="img/adobeStock_Volleyballhalle.png" alt="Ein Volleyballfeld in einer Halle">
+                <img src="img/adobestock_volleyballhalle.png" alt="Ein Volleyballfeld in einer Halle">
                 <div class="kartetext">
                     <h3>Das Feld</h3> <!--Titel-->
                     <p>Ein Volleyballfeld ist 18 mal 9 Meter gross. Die Mittellinie teilt es in zwei <!--Text-->
@@ -78,7 +79,7 @@
     <section class="technik">  <!--Bereich mit Techniken-->
         <h2>Die Techniken</h2>  <!--Titel-->
         <div class="technikplatz">
-            <article class="technikkarte">     <!--einzelne Technik Karte, die Manchette-->
+            <article class="technikkarte aktiv">     <!--einzelne Technik Karte, die Manchette-->
                 <img src="img/manchette.png"
                      alt="Ein Volleyballspieler, spielt den Ball mit gestreckten Armen vor seinem Körper.">
                 <div class="techniktext">
@@ -87,6 +88,23 @@
                         zusammengeführt. Der Ball wird mit den Unterarmen gespielt, die Kraft kommt aus den Beinen. Man
                         braucht sie vor allem für die Annahme von Services und harten Schlägen sowie für tiefe Bälle,
                         die nicht mehr im oberen Zuspiel erreicht werden können.</p>
+                    <div class="technikpfeile">
+                        <button type="button" class="pfeilzurueck" aria-label="Vorherige Technik">
+                            <!--pfeil nach links-->
+                            <svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true">
+                                <path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- aussehen der pfeile, kein bild nötig-->
+                            </svg>
+                        </button>
+                        <button type="button" class="pfeilweiter" aria-label="Nächste Technik"> <!--pfeil nach rechts-->
+                            <svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true">
+                                <path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- aussehen der pfeile, kein bild nötig-->
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </article>
 
@@ -99,6 +117,23 @@
                         ein Körbchen, der Ball wird kurz abgefedert und mit gestreckten Armen und Beinen weitergespielt.
                         Er wird vor allem als Zuspiel gebraucht, um den Ball genau zum Angreifer zu bringen. Man kann
                         damit auch hohe, nicht zu harte Bälle annehmen.</p>
+                    <div class="technikpfeile">
+                        <button type="button" class="pfeilzurueck" aria-label="Vorherige Technik">
+                            <!--pfeil nach links-->
+                            <svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true">
+                                <path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- aussehen der pfeile, kein bild nötig-->
+                            </svg>
+                        </button>
+                        <button type="button" class="pfeilweiter" aria-label="Nächste Technik"> <!--pfeil nach rechts-->
+                            <svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true">
+                                <path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- aussehen der pfeile, kein bild nötig-->
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </article>
 
@@ -111,6 +146,23 @@
                         springt beidbeinig ab. In der Luft holt er mit dem Schlagarm weit aus und trifft den Ball am
                         höchsten Punkt mit der offenen Hand. Der Schlag ist die wichtigste Angriffstechnik, um den Ball
                         hart und schwer verteidigbar ins gegnerische Feld zu spielen und so Punkte zu machen.</p>
+                    <div class="technikpfeile">
+                        <button type="button" class="pfeilzurueck" aria-label="Vorherige Technik">
+                            <!--pfeil nach links-->
+                            <svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true">
+                                <path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- aussehen der pfeile, kein bild nötig-->
+                            </svg>
+                        </button>
+                        <button type="button" class="pfeilweiter" aria-label="Nächste Technik"> <!--pfeil nach rechts-->
+                            <svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true">
+                                <path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- aussehen der pfeile, kein svg nötig-->
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </article>
 
@@ -124,6 +176,23 @@
                         Feld geschoben. Der Block soll einen gegnerischen Angriff abwehren, den Ball direkt zurück ins
                         gegnerische Feld lenken oder ihn zumindest abbremsen, damit die eigene Mannschaft ihn
                         verteidigen kann.</p>
+                    <div class="technikpfeile">
+                        <button type="button" class="pfeilzurueck" aria-label="Vorherige Technik">
+                            <!--pfeil nach links-->
+                            <svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true">
+                                <path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- aussehen der pfeile, kein bild nötig-->
+                            </svg>
+                        </button>
+                        <button type="button" class="pfeilweiter" aria-label="Nächste Technik"> <!--pfeil nach rechts-->
+                            <svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true">
+                                <path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- aussehen der pfeile, kein bild nötig-->
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </article>
             <article class="technikkarte">     <!--einzelne Technik Karte, der Aufschlag-->
@@ -135,8 +204,80 @@
                         hoch oder hält ihn in der Hand und schlägt ihn mit einer Hand über das Netz ins gegnerische
                         Feld. Es gibt ihn von unten, von oben und als Sprungservice. Ein guter Service erschwert dem
                         Gegner die Annahme und kann sogar direkt einen Punkt bringen.</p>
+                    <div class="technikpfeile">
+                        <button type="button" class="pfeilzurueck" aria-label="Vorherige Technik">
+                            <!--pfeil nach links-->
+                            <svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true">
+                                <path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- aussehen der pfeile, kein bild nötig-->
+                            </svg>
+                        </button>
+                        <button type="button" class="pfeilweiter" aria-label="Nächste Technik"> <!--pfeil nach rechts-->
+                            <svg viewBox="0 0 24 24" width="50" height="50" aria-hidden="true">
+                                <path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"
+                                      stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- aussehen der pfeile, kein bild nötig-->
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </article>
+        </div>
+    </section>
+    <section class="team"> <!--Bereich mit dem team-->
+        <h2>Das Team</h2>
+        <div class="teamplatz">
+            <img src="img/adobestockfeld.png" alt="ein Volleyballfeld" class="feldbild">
+            <button type="button" class="spieler" style="--x: 34cqi; --y: 7cqi;"> <!--Aussenangreifer vorne links-->
+                <img src="img/aussen1.svg" alt="">
+                <span class="spielerinfo">
+            <strong>Aussenangreifer</strong> <!--schreibt text fett-->
+            Der Aussenangreifer greift meistens über die linke Seite des Netzes an. Er ist ein Allrounder: Neben dem Angriff übernimmt er zusammen mit dem Libero einen grossen Teil der Annahme und spielt auch in der Verteidigung eine wichtige Rolle. Weil er oft hohe Bälle bekommt, muss er auch gegen einen gut gestellten Block Punkte machen können.
+        </span>
+            </button> <!--button damit man es auf dem Handy auch antippen kann-->
+
+            <button type="button" class="spieler" style="--x: 45.5cqi; --y: 7.1cqi;">
+                <!--Mittelblocker vorne in der mitte-->
+                <img src="img/mitte.svg" alt="">
+                <span class="spielerinfo">
+            <strong>Mittelblocker</strong>
+            Der Mittelblocker spielt in der Mitte des Netzes. Seine wichtigste Aufgabe ist der Block: Er bewegt sich seitlich am Netz entlang und hilft auf beiden Seiten beim Blocken. Im Angriff spielt er schnelle, kurze Bälle, die der Passeur ihm knapp über das Netz zuspielt. In der hinteren Reihe wird er meistens durch den Libero ersetzt.
+        </span>
+            </button>
+
+            <button type="button" class="spieler" style="--x: 56cqi; --y: 7.1cqi;">
+                <!--Diagnoalangreiffer vorne rechts-->
+                <img src="img/dia.svg" alt="">
+                <span class="spielerinfo">
+            <strong>Diagonalangreifer</strong>
+            Der Diagonalangreifer steht im Feld diagonal zum Passeur und greift meistens über die rechte Seite an, oft auch aus der hinteren Reihe. Er ist häufig der stärkste Angreifer des Teams und soll viele Punkte machen. In der Annahme wird er meistens entlastet, damit er sich ganz auf den Angriff konzentrieren kann. Am Netz blockt er die gegnerischen Aussenangreifer.
+        </span>
+            </button>
+
+            <button type="button" class="spieler" style="--x: 34cqi; --y: 24cqi;"> <!--Libero hinten links-->
+                <img src="img/libero.svg" alt="">
+                <span class="spielerinfo">
+            <strong>Libero</strong>
+           Der Libero ist ein Spezialist für Annahme und Verteidigung und trägt ein andersfarbiges Trikot. Er spielt nur in der hinteren Reihe und darf weder angreifen, blocken noch aufschlagen. Er ersetzt meistens den Mittelblocker, wenn dieser nach hinten rotiert, und darf beliebig oft ein- und ausgewechselt werden. Seine Aufgabe ist es, möglichst viele Bälle sauber anzunehmen.
+        </span>
+            </button>
+
+            <button type="button" class="spieler" style="--x: 45.5cqi; --y: 26cqi;"> <!--aussenangreifer hinten mitte-->
+                <img src="img/aussen2.svg" alt="">
+                <span class="spielerinfo">
+            <strong>Aussenangreifer</strong>
+            Der Aussenangreifer greift meistens über die linke Seite des Netzes an. Er ist ein Allrounder: Neben dem Angriff übernimmt er zusammen mit dem Libero einen grossen Teil der Annahme und spielt auch in der Verteidigung eine wichtige Rolle. Weil er oft hohe Bälle bekommt, muss er auch gegen einen gut gestellten Block Punkte machen können.
+        </span>
+            </button>
+
+            <button type="button" class="spieler" style="--x: 56cqi; --y: 24cqi;"> <!--passeur hinten rechts-->
+                <img src="img/passeur.svg" alt="">
+                <span class="spielerinfo">
+            <strong>Passeur</strong>
+            Der Passeur ist der Spielmacher der Mannschaft. Er spielt meistens den zweiten Ball und verteilt die Bälle an die Angreifer. Dabei entscheidet er, wer angreift, und versucht, den gegnerischen Block zu täuschen. Er braucht ein gutes Spielverständnis, eine genaue Technik und muss schnell entscheiden können. Fast jeder Angriff läuft über ihn.
+        </span>
+            </button>
         </div>
     </section>
 </main>
@@ -163,5 +304,4 @@
     </div>
 </footer>
 </body>
-
 </html>

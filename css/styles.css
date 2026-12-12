@@ -72,6 +72,14 @@ section {
     }
 }
 
+main {
+    background-image: url("../img/volleyballoutlineoben.svg"),
+    url("../img/volleyballoutlineunten.svg");
+    background-repeat: no-repeat;
+    background-position: center top 1rem, center bottom 1rem;
+    background-size: 105% auto, 100% auto;
+}
+
 /*-------------------------------------Start vom Header--------------------------------*/
 .topnav { /*Menubar*/
     display: flex;
@@ -172,7 +180,7 @@ section {
     object-fit: cover; /* füllt die Fläche, ohne verzerrt zu werden, wird zugeschnitten*/
 }
 
-.videoheader
+.videoheader,
 .headertitelvolleyball {
     position: relative;
     z-index: 1;
@@ -245,9 +253,7 @@ section {
 }
 
 .technikplatz {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ga-medium);
+    display: grid;
 }
 
 .technikkarte {
@@ -256,14 +262,21 @@ section {
     align-items: center;
     border-radius: 24px;
     box-shadow: var(--schatten);
+    grid-area: 1 / 1;
+    visibility: hidden;
 
     .techniktext {
         padding-right: var(--ga-large);
         flex: 1;
+        align-self: stretch; /* textspalte so hoch wie die ganze karte */
+        display: flex;
+        flex-direction: column;
+        padding-block: clamp(2rem, 4vw, 5rem); /*oben und unten gleicher Abstand wie beim bild */
 
         h3 {
             color: var(--white-color);
             padding: var(--ga-small);
+            margin-top: auto;
         }
 
         p {
@@ -280,9 +293,110 @@ section {
     }
 }
 
+.technikkarte.aktiv {
+    visibility: visible;
+}
+
+.technikpfeile {
+    display: flex;
+    gap: var(--ga-small);
+    padding: var(--ga-small);
+    margin-top: auto;
+
+    button {
+        background: none;
+        border: none;
+        color: var(--white-color);
+        cursor: pointer;
+
+        &:hover {
+            color: var(--primary-light-color);
+        }
+    }
+}
+
 /*-------------------------------------ende von die Techniken--------------------------------*/
 
+/*-------------------------------------Start von das Team---------------------------*/
+.team {
+    padding: clamp(2rem, 5vw, 6rem);
+    max-width: 1600px;
+    margin: auto;
+
+    h2 {
+        padding: var(--ga-medium);
+        color: var(--primary-dark-color);
+    }
+}
+
+.teamplatz {
+    background-color: var(--primary-light-color);
+    border-radius: 24px;
+    container-type: inline-size;
+    position: relative;
+    box-shadow: var(--schatten);
+
+}
+
+.feldbild {
+    display: block;
+    width: 55cqi;
+    margin-inline: auto;
+}
+
+.spieler {
+    position: absolute; /* richtet sich nach .teamplatz */
+    left: var(--x);
+    top: var(--y);
+    width: 8.7cqi; /* Grösse der Spieler, wächst mit der Box */
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+
+    img {
+        display: block;
+        width: 100%;
+    }
+}
+
+.spielerinfo {
+    position: absolute;
+    top: 100%; /* erscheint unter dem Spieler */
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 0.5rem;
+    width: max-content;
+    max-width: 500px; /* Text bricht um, wenn er länger ist */
+    padding: var(--ga-small);
+    background-color: var(--background-color);
+    color: var(--black-to-white);
+    border-radius: 12px;
+    box-shadow: var(--schatten);
+    font: var(--f-paragraph);
+    text-align: left;
+    z-index: 2; /* liegt über den anderen Spielern */
+
+    opacity: 0; /* unsichtbar */
+    pointer-events: none; /* reagiert nicht auf die Maus, solange unsichtbar */
+    transition: opacity 0.2s;
+
+    strong {
+        display: block; /* Titel auf eigener Zeile */
+        margin-bottom: 0.25rem;
+    }
+}
+
+.spieler:hover .spielerinfo,
+.spieler:focus .spielerinfo {
+    opacity: 1; /* bei Hover, Tab-Taste oder Antippen sichtbar */
+}
+
+/*-------------------------------------Start von das Team-----------------------------*/
+
 /*-------------------------------------ende der Startseite---------------------------------------------------------*/
+
+/*-----*/
 
 /*-------------------------------------Start von über mich seite---------------------------------------------------*/
 
