@@ -109,18 +109,39 @@ main {
         }
     }
 
-    #toggle-theme { /*Darkmode Button*/
-        background: none;
+    #toggle-theme { /* Darkmode Switch */
+        position: relative;
+        width: 4.5rem;
+        height: 2.25rem;
+        padding: 0;
         border: none;
-        color: var(--white-color);
-        font: var(--f-paragraph);
+        border-radius: 999px; /* ganz runde Enden → Pillenform */
+        background-color: var(--white-color);
         cursor: pointer;
 
-        &:hover {
-            color: var(--primary-dark-color);
-            font-weight: bold;
+        &::after { /* der Kreis */
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0.25rem;
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 50%;
+            background-color: #142A3D; /* fest, damit er in beiden Modi dunkel bleibt */
+            transform: translateY(-50%);
+            transition: transform 0.3s;
+        }
+
+        &:focus-visible { /* sichtbarer Rahmen bei bedienung mit Tab-Taste */
+            outline: 2px solid var(--white-color);
+            outline-offset: 3px;
         }
     }
+
+}
+
+[data-theme="dark"] #toggle-theme::after {
+    transform: translate(2.25rem, -50%); /* kreis rutscht nach rechts */
 }
 
 .ballmitschrift,
@@ -130,6 +151,7 @@ main {
     background: var(--primary-light-color);
     color: var(--white-color);
     min-height: calc(100svh - 128px); /*grösse fürs Element, svh für smartphone nichts unter adress oder navileiste ausgeblendet wird*/
+    padding-top: 4vh;
 }
 
 .headertitelvolleyball { /*Titel auf Startseite*/
@@ -170,6 +192,12 @@ main {
     overflow: hidden; /* Video ragt nicht über den Header hinaus */
     display: flex;
     align-items: center;
+
+    .headertitelvolleyball {
+        position: relative;
+        z-index: 1;
+        margin-bottom: 15vh; /* schiebt den Titel nach oben */
+    }
 }
 
 .headervideo {
@@ -180,8 +208,7 @@ main {
     object-fit: cover; /* füllt die Fläche, ohne verzerrt zu werden, wird zugeschnitten*/
 }
 
-.videoheader,
-.headertitelvolleyball {
+.videoheader .headertitelvolleyball {
     position: relative;
     z-index: 1;
 }
