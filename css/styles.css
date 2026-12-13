@@ -72,7 +72,7 @@ section {
     }
 }
 
-main {
+.mainvolleyballvektor {
     background-image: url("../img/volleyballoutlineoben.svg"),
     url("../img/volleyballoutlineunten.svg");
     background-repeat: no-repeat;
@@ -171,14 +171,6 @@ main {
     }
 }
 
-.impressumtitel {
-
-    h1 {
-        font-size: 38cqi;
-
-    }
-}
-
 
 .titelbild {
     position: absolute;
@@ -192,7 +184,15 @@ main {
     z-index: 1; /* bild liegt vor dem Text */
 }
 
-/*-------------------------------------übermich header------------------------------------------------*/
+.impressumtitel {
+
+    h1 {
+        font-size: 38cqi;
+
+    }
+}
+
+/*------------------------------------- start übermich header------------------------------------------------*/
 
 .videoheader {
     position: relative; /* Video richtet sich nach dem ganzen Header */
@@ -570,6 +570,47 @@ main {
     width: 30%;
     border-radius: 48px 0 0 48px;
     margin: 2rem 0 2rem 0
+}
+
+/*-------------------------------------Ende von über mich seite------------------------------------------------------*/
+
+
+/*-------------------------------------start von impressum ----------------------------------------------------------*/
+.impressummain {
+    position: relative;
+    container-type: inline-size;
+    overflow: hidden;
+}
+
+.elipse {
+    position: absolute;
+    z-index: -1;
+    left: var(--x);
+    top: var(--y);
+    width: 100cqi;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, var(--volleyball-vektro-color), transparent);
+}
+
+
+.impressumtext {
+    padding: clamp(2rem, 5vw, 6rem);
+    max-width: 800px;
+    margin: auto;
+
+    h3 {
+        padding-bottom: var(--ga-small);
+    }
+
+    p {
+        padding-bottom: var(--ga-medium);
+    }
+
+    ul {
+        list-style: none;
+        font: var(--f-paragraph);
+        padding-bottom: var(--ga-medium);
+    }
 }
 
 /*-------------------------------------start vom Footer---------------------------------------------------------------*/
