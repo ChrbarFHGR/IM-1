@@ -78,9 +78,10 @@ main {
     background-repeat: no-repeat;
     background-position: center top 1rem, center bottom 1rem;
     background-size: 105% auto, 100% auto;
+    margin-bottom: 5rem;
 }
 
-/*-------------------------------------Start vom Header--------------------------------*/
+/*-------------------------------------Start vom Header------------------------------------------------*/
 .topnav { /*Menubar*/
     display: flex;
     padding: 3rem 3rem 0.5rem 5vw;
@@ -108,6 +109,8 @@ main {
             }
         }
     }
+
+    /*-------------------------------------Darkmode switch----------------------------------------------*/
 
     #toggle-theme { /* Darkmode Switch */
         position: relative;
@@ -137,12 +140,13 @@ main {
             outline-offset: 3px;
         }
     }
-
 }
 
 [data-theme="dark"] #toggle-theme::after {
     transform: translate(2.25rem, -50%); /* kreis rutscht nach rechts */
 }
+
+/*-------------------------------------Darkmode switch------------------------------------------------*/
 
 .ballmitschrift,
 .impressumtitel {
@@ -188,24 +192,41 @@ main {
     z-index: 1; /* bild liegt vor dem Text */
 }
 
-.videoheader {
-    overflow: hidden; /* Video ragt nicht über den Header hinaus */
-    display: flex;
-    align-items: center;
+/*-------------------------------------übermich header------------------------------------------------*/
 
-    .headertitelvolleyball {
+.videoheader {
+    position: relative; /* Video richtet sich nach dem ganzen Header */
+    overflow: hidden;
+
+    .topnav,
+    .ballmitschrift {
         position: relative;
         z-index: 1;
-        margin-bottom: 15vh; /* schiebt den Titel nach oben */
+        background: none;
+    }
+
+    .topnav ul:first-child { /* Box um Logo, Über mich und Kontakt */
+        background-color: var(--primary-light-color);
+        border-radius: 12px;
+        padding: 0.75rem 2rem
     }
 }
 
 .headervideo {
     position: absolute;
-    inset: 0; /* oben, rechts, unten, links = 0 → füllt die ganze Box */
+    inset: 0; /* oben, rechts, unten, links = 0 → füllt den ganzen Header */
     width: 100%;
     height: 100%;
-    object-fit: cover; /* füllt die Fläche, ohne verzerrt zu werden, wird zugeschnitten*/
+    object-fit: cover; /* füllt die Fläche, ohne verzerrt zu werden, wird zugeschnitten */
+}
+
+.videotitel {
+    display: flex;
+    align-items: center;
+
+    .headertitelvolleyball {
+        margin-bottom: 15vh; /* schiebt den Titel etwas nach oben */
+    }
 }
 
 .videoheader .headertitelvolleyball {
@@ -213,7 +234,8 @@ main {
     z-index: 1;
 }
 
-/*------------------------------------ende vom header------------------------------------------------*/
+/*-------------------------------------ende übermich header------------------------------------------------*/
+
 
 /*-------------------------------------Start von der Startseite--------------------------------*/
 

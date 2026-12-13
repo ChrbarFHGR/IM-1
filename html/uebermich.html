@@ -9,7 +9,11 @@
     <script src="../js/theme.js" defer></script>
 </head>
 <body>
-<header>
+<header class="videoheader">
+    <video class="headervideo" autoplay muted loop playsinline
+           poster="../img/headervideoposter.png" alt=""> <!--screenreader soll es überspringen-->
+        <source src="../video/headervideo.mp4" type="video/mp4">
+    </video>
     <nav class="topnav"> <!--Menubar mit Volleyball, Übermich und Kontakt-->
         <ul>
             <li><a href="../index.html" class="logo">Volleyball</a></li>
@@ -22,11 +26,7 @@
             </li>
         </ul>
     </nav>
-    <div class="ballmitschrift videoheader">
-        <video class="headervideo" autoplay muted loop playsinline
-               poster="../img/headervideoposter.png" alt=""> <!--screenreader soll es überspringen-->
-            <source src="../video/headervideo.mp4" type="video/mp4">
-        </video>
+    <div class="ballmitschrift videotitel">
         <div class="headertitelvolleyball"><h1>Über mich</h1></div>
     </div>
 </header>
