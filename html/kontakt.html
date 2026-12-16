@@ -7,6 +7,7 @@
     <title>Kontakt</title>
     <link rel="stylesheet" href="../css/styles.css">
     <script src="../js/theme.js" defer></script>
+    <script src="../js/kontakt.js" defer></script>
 </head>
 <body>
 <header>
@@ -27,9 +28,32 @@
         <div class="headertitelvolleyball"><h1>Kontakt</h1></div> <!--Grosser kontakt Schriftzug-->
     </div>
 </header>
-<main>
+<main class="kontaktmain"> <!--Volleyball-Vektoren im Hintergrund wie auf der Startseite-->
+    <section class="kontakt">
+        <form class="kontaktformular" action="#" method="post">
+            <h2>Kontaktformular</h2>
 
+            <label for="name" class="nurscreenreader">Name</label>
+            <input type="text" id="name" name="name" placeholder="Name" autocomplete="name" required>
+
+            <label for="email" class="nurscreenreader">E-Mail-Adresse</label>
+            <input type="email" id="email" name="email" placeholder="E-Mail-Adresse" autocomplete="email" required>
+
+            <label for="nachricht" class="nurscreenreader">Nachricht</label>
+            <textarea id="nachricht" name="nachricht" rows="6" placeholder="Nachricht" required></textarea>
+
+            <button type="submit">Absenden</button>
+        </form>
+        <dialog class="dankefenster" id="dankefenster"> <!--Fenster nach dem Absenden-->
+            <h2>Vielen Dank!</h2>
+            <p>Wir haben Ihre Nachricht erhalten und werden uns um Ihr Anliegen kümmern.</p>
+            <form method="dialog"> <!--method="dialog" schliesst das Fenster ohne JS-->
+                <button>Schliessen</button>
+            </form>
+        </dialog>
+    </section>
 </main>
+
 <footer>
     <div class="footerinfo">
         <p class="footerlogo">Volleyball</p> <!--ist nur name keine überschrift darum p-->

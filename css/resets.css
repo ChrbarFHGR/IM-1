@@ -12,3 +12,7 @@ body { /*schrift wird bei macs etwas feiner und dünner dargestellt*/
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
+
+/* *{
+    outline: 1px solid red;
+}*/

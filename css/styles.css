@@ -30,8 +30,8 @@
     --f-titel: 900 44.7cqi 'Psilograph', sans-serif; /*cqi= an containtergrösse angepasst*/
     --f-menu: 400 30px 'Inter', sans-serif;
     --f-heading-2: 700 clamp(2.5rem, 6vw, 80px) 'Inter', sans-serif; /*clamps für handy*/
-    --f-heading-3: 700 clamp(1.75rem, 3vw, 42px) 'Inter', sans-serif;
-    --f-paragraph: 400 clamp(0.75rem, 1.5vw, 22px) 'Inter', sans-serif;
+    --f-heading-3: 700 clamp(1.35rem, 3vw, 42px) 'Inter', sans-serif;
+    --f-paragraph: 400 clamp(0.875rem, 1.5vw, 22px) 'Inter', sans-serif;
 }
 
 
@@ -208,7 +208,8 @@ section {
     .topnav ul:first-child { /* Box um Logo, Über mich und Kontakt */
         background-color: var(--primary-light-color);
         border-radius: 12px;
-        padding: 0.75rem 2rem
+        padding: 0.75rem 2rem;
+        margin: -0.75rem -2rem;
     }
 }
 
@@ -379,25 +380,26 @@ section {
 }
 
 .teamplatz {
+    --zoom: 1; /* Vergrösserung von Feld und Spielern, 1 = normal, damit ichs nacher in mediaquerys alles grösser machen kann */
     background-color: var(--primary-light-color);
     border-radius: 24px;
     container-type: inline-size;
     position: relative;
     box-shadow: var(--schatten);
-
 }
 
 .feldbild {
     display: block;
-    width: 55cqi;
+    width: calc(55cqi * var(--zoom));
     margin-inline: auto;
 }
 
 .spieler {
-    position: absolute; /* richtet sich nach .teamplatz */
-    left: var(--x);
-    top: var(--y);
-    width: 8.7cqi; /* Grösse der Spieler, wächst mit der Box */
+    position: absolute;
+    /* Position wird von der Mitte aus mitvergrössert */
+    left: calc(50cqi + (var(--x) - 50cqi) * var(--zoom));
+    top: calc(var(--y) * var(--zoom));
+    width: calc(8.7cqi * var(--zoom));
     background: none;
     border: none;
     padding: 0;
@@ -519,6 +521,7 @@ section {
     border-radius: 48px;
     max-width: 700px;
     padding: var(--ga-medium);
+    margin-right: var(--ga-medium);
 
     h3 {
         color: var(--background-color);
@@ -553,6 +556,7 @@ section {
     border-radius: 48px;
     max-width: 700px;
     padding: var(--ga-medium);
+    margin-left: var(--ga-medium);
 
     h3 {
         color: var(--background-text-color);
@@ -597,6 +601,7 @@ section {
     padding: clamp(2rem, 5vw, 6rem);
     max-width: 800px;
     margin: auto;
+    color: var(--black-to-white);
 
     h3 {
         padding-bottom: var(--ga-small);
@@ -604,6 +609,7 @@ section {
 
     p {
         padding-bottom: var(--ga-medium);
+
     }
 
     ul {
@@ -611,6 +617,127 @@ section {
         font: var(--f-paragraph);
         padding-bottom: var(--ga-medium);
     }
+}
+
+/*-------------------------------------start von kontakt---------------------------------------------------*/
+.kontaktmain {
+    background-image: url("../img/volleyballoutlineoben.svg");
+    background-repeat: no-repeat;
+    background-position: calc(50% - 3.5rem) -15rem; /* calc läst den Hintergrund nach links verschieben, -15rem nach oben */
+    background-size: 107.5% auto;
+
+}
+
+.kontakt {
+    padding: clamp(4rem, 10vw, 10rem) clamp(1rem, 5vw, 6rem);
+}
+
+.kontaktformular {
+    max-width: 900px;
+    margin: auto; /* Formular in der Mitte */
+    background-color: var(--primary-box-color);
+    border-radius: 32px;
+    padding: var(--ga-medium);
+    display: flex;
+    flex-direction: column; /* Felder untereinander */
+    gap: 1rem;
+
+    h2 {
+        color: var(--background-color);
+        margin-bottom: var(--ga-small);
+    }
+
+    input,
+    textarea {
+        font: var(--f-paragraph);
+        padding: 0.75rem 1rem;
+        border: none;
+        border-radius: 12px;
+        background-color: var(--background-color);
+        color: var(--black-to-white);
+
+        &::placeholder {
+            color: var(--black-to-white);
+            opacity: 0.7;
+        }
+
+        &:focus-visible { /* sichtbarer Rahmen im aktiven Feld */
+            outline: 3px solid var(--primary-dark-color);
+            outline-offset: 2px;
+        }
+    }
+
+    textarea {
+        min-height: 10rem;
+        resize: vertical; /* nur in der Höhe grösser ziehbar */
+    }
+
+    button {
+        align-self: flex-end; /* Button nach rechts */
+        margin-top: var(--ga-small);
+        padding: 0.5rem 1.25rem;
+        font: var(--f-paragraph);
+        font-weight: 700;
+        border: none;
+        border-radius: 999px; /* Pillenform */
+        background-color: var(--background-color);
+        color: var(--black-to-white);
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-dark-color);
+            color: var(--background-color);
+        }
+    }
+}
+
+.dankefenster {
+    margin: auto; /* in der Mitte des Bildschirms */
+    border: none;
+    border-radius: 24px;
+    padding: var(--ga-medium);
+    max-width: min(90vw, 1200px);
+    background-color: var(--primary-box-color);
+    box-shadow: var(--schatten);
+    text-align: center;
+
+    h2 {
+        font: var(--f-titel);
+        font-size: 20vw;
+        letter-spacing: var(--ls-titel);
+        color: var(--background-color);
+        margin-bottom: var(--ga-small);
+    }
+
+    p {
+        font: var(--f-paragraph);
+        color: var(--black-to-white);
+        margin-bottom: var(--ga-medium);
+    }
+
+    button {
+        padding: 0.75rem 1.5rem;
+        font: var(--f-paragraph);
+        font-weight: 700;
+        border: none;
+        border-radius: 999px; /* Pillenform wie der Senden-Button */
+        background-color: var(--primary-dark-color);
+        color: var(--background-color);
+        cursor: pointer;
+    }
+
+    &::backdrop { /* abgedunkelter Hintergrund hinter dem Fenster */
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+}
+
+.nurscreenreader { /* unsichtbar, aber vom Screenreader lesbar */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /*-------------------------------------start vom Footer---------------------------------------------------------------*/
@@ -687,12 +814,69 @@ footer {
 }
 
 @media (max-width: 768px) {
-    .topnav ul {
-        gap: 1rem;
+    /*----- Hintergrund -----*/
+    .mainvolleyballvektor {
+        background-size: 235% auto, 235% auto;
+    }
+
+    /*----- Navigation -----*/
+    .topnav {
+        padding: 2rem 1.5rem 0.5rem;
+
+        ul {
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 2rem; /* Logo kleiner */
+        }
+
+        #toggle-theme { /* Switch kleiner */
+            width: 3rem;
+            height: 1.5rem;
+
+            &::after {
+                width: 1.1rem;
+                height: 1.1rem;
+                left: 0.2rem;
+            }
+        }
+    }
+
+    .videoheader .topnav ul:first-child {
+        padding: 0.5rem 1rem;
+        margin: -0.5rem -1rem;
+    }
+
+    [data-theme="dark"] #toggle-theme::after {
+        transform: translate(1.5rem, -50%); /* kürzerer Weg, weil der Switch kleiner ist */
+    }
+
+    .ballmitschrift {
+        padding-bottom: 2rem; /* etwas Luft unter dem Titel */
+    }
+
+    /*----- Regeln und Technik-----*/
+    .regeln,
+    .technik {
+
+        h2 {
+            padding: 0 0 1.5rem;
+        }
     }
 
     .regelnplatz {
         grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .regelnkarten {
+        border-radius: 16px;
+
+        img {
+            height: auto;
+            aspect-ratio: 16 / 10; /* Bild immer im gleichen Format */
+        }
     }
 
     .technikkarte {
@@ -702,17 +886,159 @@ footer {
         img {
             width: 100%;
             height: auto; /* Höhe immer passend zur Breite */
-            margin: 0 0 1rem 0; /* nur unten Abstand zum Text ändert */
+            margin: 0 0 1rem 0; /* nur unten Abstand zum Text */
         }
 
         .techniktext {
             padding-right: 0;
+            padding-block: 0;
         }
     }
 
+    .technikpfeile {
+        justify-content: center; /* Pfeile in der Mitte */
+    }
+
+    .team {
+        padding-inline: 0; /* Feld geht von Rand zu Rand */
+
+        h2 {
+            padding-inline: 3.25rem;
+        }
+    }
+
+    .teamplatz {
+        --zoom: 1.80; /* Feld und Spieler 80 % grösser */
+        border-radius: 0;
+    }
+
+    .spielerinfo {
+        max-width: 220px;
+        position: fixed;
+        top: 70%;
+        left: 50%;
+        transform: translate(-50%, -50%); /* alle texte werden jetzt immer zentriert im unteren teil des Bildschirm angezeigt */
+        margin: 0;
+    }
+
+    /*----- Über mich: Header -----*/
+    .videotitel .headertitelvolleyball {
+        margin-bottom: 2rem; /* 15vh ist auf dem Handy zu viel */
+    }
+
+    /*----- Über mich: Christian -----*/
+    .christianbox {
+        flex-direction: column;
+        padding: var(--ga-large);
+
+        img {
+            width: 70%;
+            height: auto; /* Höhe immer passend zur Breite */
+        }
+    }
+
+
+    .christianhintergrund {
+        border-radius: 48px;
+        max-width: 400px;
+        max-height: 80%;
+        margin-top: 1.5rem;
+    }
+
+
+    /*----- Über mich: Laufbahn -----*/
+    .laufbahn h2 {
+        margin-left: 0;
+        padding: 1.25rem;
+    }
+
+    .deranfang,
+    .ntzjona,
+    .tsvjona,
+    .volleynaefels {
+        flex-direction: column; /* Bild oben, Text darunter */
+        align-items: flex-start;
+        gap: 0;
+        margin-bottom: 3rem;
+    }
+
+    .tsvjona,
+    .volleynaefels {
+        flex-direction: column-reverse; /* im HTML steht der Text zuerst → umdrehen */
+        align-items: flex-end;
+    }
+
+    .anfangbild,
+    .ntzjonabild,
+    .tsvjonabild,
+    .volleynaefelsbild {
+        width: 50%;
+        margin: 0;
+    }
+
+    .deranfangtext,
+    .ntzjonatext,
+    .tsvjonatext,
+    .volleynaefelstext {
+        position: relative;
+        z-index: 1; /* Textbox liegt über dem Bild */
+        width: 80%;
+        margin-top: -4rem; /* schiebt die Box ins Bild hinein */
+        border-radius: 24px;
+        padding: 1.75rem;
+    }
+
+    .deranfangtext,
+    .ntzjonatext {
+        align-self: flex-end;
+    }
+
+    .tsvjonatext,
+    .volleynaefelstext {
+        align-self: flex-start;
+
+    }
+
+    /*----- Kontaktformular -----*/
+    .kontakt {
+        padding: 3rem 1.5rem;
+    }
+
+    .kontaktformular {
+        border-radius: 24px;
+        padding: 1.5rem;
+        box-shadow: var(--schatten);
+
+        h2 {
+            font-size: 1.75rem; /* kleiner als die normale h2 */
+        }
+
+        input,
+        textarea {
+            font-size: 1rem; /* mindestens 16px, sonst zoomt das iPhone beim Antippen hinein */
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 0.75rem 1.25rem;
+            background-color: var(--primary-dark-color); /* dunkler Button wie im Design */
+            color: var(--background-color);
+        }
+    }
+
+    /*----- Impressum -----*/
+    .impressumtext {
+        padding: 2.5rem 2.2rem;
+    }
+
+    /*----- Footer -----*/
     footer {
         grid-template-columns: minmax(0, 1fr); /* Spalte darf nie breiter als der Footer werden */
         padding: 2rem 1.5rem 1rem;
+    }
+
+    .footerinfo .footerlogo {
+        font-size: 2.5rem;
     }
 
     .botnav {
@@ -724,25 +1050,25 @@ footer {
     }
 
     .footerunten {
-        flex-direction: column; /* Copyright und modul untereinander */
+        flex-direction: row; /* Copyright links, Modul rechts */
+    }
+
+}
+
+@media (max-width: 500px) {
+    .anfangbild,
+    .ntzjonabild,
+    .tsvjonabild,
+    .volleynaefelsbild {
+        width: 75%;
+        margin: 0;
     }
 }
 
-@media (max-width: 600px) {
-    /* soll erst ab da untereinander sein */
-    .christianbox {
-        flex-direction: column;
-        padding: var(--ga-medium);
-
-        img {
-            width: 70%;
-            height: auto; /* Höhe immer passend zur Breite */
-        }
-    }
-
+@media (max-width: 375px) {
     .christianhintergrund {
-        margin: 2rem auto; /*oben unten 2*/
-
+        max-height: 200px;
+        margin-top: 0;
     }
 }
 
