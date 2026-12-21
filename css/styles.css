@@ -16,6 +16,9 @@
     --primary-box-color: #8BABC5;
     --white-color: #FFFFFF;
     --black-to-white: #000000;
+    --primary-dark-primary-light: #142A3D;
+    --button-background: #FDFBF3;
+    --button-text: #142A3D;
     --schatten: 0 8px 20px rgba(0, 0, 0, 0.30);
 
     /*abstände*/
@@ -46,6 +49,9 @@
     --primary-box-color: #FDFBF3;
     --white-color: #FFFFFF;
     --black-to-white: #FFFFFF;
+    --primary-dark-primary-light: #8BABC5;
+    --button-background: #FDFBF3;
+    --button-text: #142A3D;
     --schatten: 0 8px 20px rgba(0, 0, 0, 0.30);
 }
 
@@ -54,7 +60,15 @@ header {
     background: var(--primary-light-color);
 }
 
-body { /*hintergrund der website*/
+html {
+    background-color: var(--primary-light-color);
+}
+
+body { /* blau, damit Safari oben und unten blau einfärbt */
+    background-color: var(--primary-light-color);
+}
+
+main { /* der eigentliche Seitenhintergrund */
     background-color: var(--background-color);
 }
 
@@ -78,13 +92,13 @@ section {
     background-repeat: no-repeat;
     background-position: center top 1rem, center bottom 1rem;
     background-size: 105% auto, 100% auto;
-    margin-bottom: 5rem;
+    padding-bottom: 5rem;
 }
 
 /*-------------------------------------Start vom Header------------------------------------------------*/
 .topnav { /*Menubar*/
     display: flex;
-    padding: 3rem 3rem 0.5rem 5vw;
+    padding: 3rem 7vw 0.5rem 7vw;
     justify-content: space-between;
 
     .logo { /*Volleyball Homebutton*/
@@ -452,6 +466,31 @@ section {
 /*-------------------------------------Start von über mich seite---------------------------------------------------*/
 
 /*-------------------------------------Start von christian--------------------------------*/
+.uebermichmain {
+    position: relative; /* die Bälle richten sich nach main */
+    overflow: clip; /* alles was übersteht wird abgeschnitten */
+    isolation: isolate;
+}
+
+.hintergrundbaelle {
+    position: absolute;
+    top: 45rem; /* gleiche Höhe wie vorher beim Hintergrundbild */
+    left: 50%;
+    transform: translateX(-50%); /* mittig, mehr als -50% schiebt nach links */
+    width: 174%;
+    z-index: -1; /* hinter dem Inhalt */
+    pointer-events: none; /* man kann durch die Bälle hindurch klicken */
+
+    img {
+        display: block; /* kein Spalt zwischen den Bildern → sie kleben aneinander */
+        width: 100%;
+    }
+
+    img + img {
+        display: none; /* auf dem Desktop nur der obere Ball, wie vorher */
+    }
+}
+
 
 .christianbox {
     display: flex;
@@ -499,12 +538,12 @@ section {
 /*-------------------------------------Start von Laufbahn--------------------------------*/
 
 .laufbahn {
-    margin-bottom: 5rem;
+
 
     h2 {
         color: var(--primary-dark-color);
         padding: var(--ga-medium);
-        margin-left: 8rem;
+        margin-left: clamp(2rem, 8vw, 10rem);
     }
 }
 
@@ -576,48 +615,12 @@ section {
     margin: 2rem 0 2rem 0
 }
 
+.volleynaefelsbild {
+    margin-bottom: 10rem;
+}
+
 /*-------------------------------------Ende von über mich seite------------------------------------------------------*/
 
-
-/*-------------------------------------start von impressum ----------------------------------------------------------*/
-.impressummain {
-    position: relative;
-    container-type: inline-size;
-    overflow: hidden;
-}
-
-.elipse {
-    position: absolute;
-    z-index: -1;
-    left: var(--x);
-    top: var(--y);
-    width: 100cqi;
-    aspect-ratio: 1;
-    background: radial-gradient(closest-side, var(--volleyball-vektro-color), transparent);
-}
-
-
-.impressumtext {
-    padding: clamp(2rem, 5vw, 6rem);
-    max-width: 800px;
-    margin: auto;
-    color: var(--black-to-white);
-
-    h3 {
-        padding-bottom: var(--ga-small);
-    }
-
-    p {
-        padding-bottom: var(--ga-medium);
-
-    }
-
-    ul {
-        list-style: none;
-        font: var(--f-paragraph);
-        padding-bottom: var(--ga-medium);
-    }
-}
 
 /*-------------------------------------start von kontakt---------------------------------------------------*/
 .kontaktmain {
@@ -662,7 +665,7 @@ section {
         }
 
         &:focus-visible { /* sichtbarer Rahmen im aktiven Feld */
-            outline: 3px solid var(--primary-dark-color);
+            outline: 3px solid var(--primary-dark-primary-light);
             outline-offset: 2px;
         }
     }
@@ -685,7 +688,7 @@ section {
         cursor: pointer;
 
         &:hover {
-            background-color: var(--primary-dark-color);
+            background-color: var(--primary-dark-primary-light);
             color: var(--background-color);
         }
     }
@@ -697,7 +700,7 @@ section {
     border-radius: 24px;
     padding: var(--ga-medium);
     max-width: min(90vw, 1200px);
-    background-color: var(--primary-box-color);
+    background-color: var(--primary-light-color);
     box-shadow: var(--schatten);
     text-align: center;
 
@@ -705,7 +708,7 @@ section {
         font: var(--f-titel);
         font-size: 20vw;
         letter-spacing: var(--ls-titel);
-        color: var(--background-color);
+        color: var(--white-color);
         margin-bottom: var(--ga-small);
     }
 
@@ -721,9 +724,14 @@ section {
         font-weight: 700;
         border: none;
         border-radius: 999px; /* Pillenform wie der Senden-Button */
-        background-color: var(--primary-dark-color);
-        color: var(--background-color);
+        background-color: var(--button-background);
+        color: var(--button-text);
         cursor: pointer;
+
+        &:hover {
+            background-color: var(--primary-dark-primary-light);
+            color: var(--button-background);
+        }
     }
 
     &::backdrop { /* abgedunkelter Hintergrund hinter dem Fenster */
@@ -739,6 +747,53 @@ section {
     clip-path: inset(50%);
     white-space: nowrap;
 }
+
+/*-------------------------------------start von impressum ----------------------------------------------------------*/
+.impressummain {
+    position: relative;
+    container-type: inline-size;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.elipse {
+    position: absolute;
+    z-index: -1;
+    left: var(--x);
+    top: var(--y);
+    width: 100cqi;
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, var(--volleyball-vektro-color), transparent);
+}
+
+.elipseunten {
+    top: auto; /* top von .elipse aufheben */
+    bottom: var(--y); /* von unten gemessen → bleibt immer am unteren Rand */
+}
+
+
+.impressumtext {
+    padding: clamp(2rem, 5vw, 6rem);
+    max-width: 800px;
+    margin: auto;
+    color: var(--black-to-white);
+
+    h3 {
+        padding-bottom: var(--ga-small);
+    }
+
+    p {
+        padding-bottom: var(--ga-medium);
+
+    }
+
+    ul {
+        list-style: none;
+        font: var(--f-paragraph);
+        padding-bottom: var(--ga-medium);
+    }
+}
+
 
 /*-------------------------------------start vom Footer---------------------------------------------------------------*/
 
@@ -816,12 +871,14 @@ footer {
 @media (max-width: 768px) {
     /*----- Hintergrund -----*/
     .mainvolleyballvektor {
-        background-size: 235% auto, 235% auto;
+        background-image: url("../img/volleyballoutlinehandy.svg");
+        background-position: center top 1rem, center bottom 1rem;
+        background-size: 163% auto;
     }
 
     /*----- Navigation -----*/
     .topnav {
-        padding: 2rem 1.5rem 0.5rem;
+        padding: 2rem 3rem 0.5rem;
 
         ul {
             gap: 1rem;
@@ -856,6 +913,10 @@ footer {
         padding-bottom: 2rem; /* etwas Luft unter dem Titel */
     }
 
+    .impressumtitel {
+        padding-bottom: 5rem;
+    }
+
     /*----- Regeln und Technik-----*/
     .regeln,
     .technik {
@@ -872,6 +933,15 @@ footer {
 
     .regelnkarten {
         border-radius: 16px;
+
+        h3 {
+            padding: var(--ga-medium);
+        }
+
+        p {
+            padding: var(--ga-medium);
+            padding-top: 0;
+        }
 
         img {
             height: auto;
@@ -926,6 +996,18 @@ footer {
         margin-bottom: 2rem; /* 15vh ist auf dem Handy zu viel */
     }
 
+    .uebermichmain {
+        padding-bottom: 5rem;
+    }
+
+    .hintergrundbaelle {
+        width: 162%;
+
+        img + img {
+            display: block; /* auf dem Handy auch den unteren Ball zeigen */
+        }
+    }
+
     /*----- Über mich: Christian -----*/
     .christianbox {
         flex-direction: column;
@@ -948,8 +1030,8 @@ footer {
 
     /*----- Über mich: Laufbahn -----*/
     .laufbahn h2 {
-        margin-left: 0;
-        padding: 1.25rem;
+        margin-left: var(--ga-large);
+        padding: var(--ga-medium);
     }
 
     .deranfang,
@@ -1026,6 +1108,11 @@ footer {
         }
     }
 
+    .kontaktmain {
+        background-position: calc(50% - 0.5rem) -3rem; /* calc läst den Hintergrund nach links verschieben, -15rem nach oben */
+        background-size: 190% auto;
+    }
+
     /*----- Impressum -----*/
     .impressumtext {
         padding: 2.5rem 2.2rem;
@@ -1055,6 +1142,12 @@ footer {
 
 }
 
+@media (max-width: 550px) {
+    .mainvolleyballvektor {
+        background-size: 186% auto;
+    }
+}
+
 @media (max-width: 500px) {
     .anfangbild,
     .ntzjonabild,
@@ -1063,13 +1156,85 @@ footer {
         width: 75%;
         margin: 0;
     }
+
+    .hintergrundbaelle {
+        width: 260%;
+    }
 }
+
+@media (max-width: 425px) {
+    .mainvolleyballvektor {
+        background-size: 217% auto;
+    }
+
+
+    .topnav {
+        padding-inline: 1rem; /* weniger Rand links und rechts */
+        gap: 0.5rem; /* Mindestabstand zwischen Links und Switch */
+
+        ul {
+            gap: 0.6rem; /* Links näher zusammen */
+        }
+
+        .logo {
+            font-size: 1.5rem; /* Logo noch etwas kleiner */
+        }
+    }
+
+    .videoheader .topnav ul:first-child { /* Box bei Über mich passend verkleinern */
+        padding: 0.4rem 0.6rem;
+        margin: -0.4rem -0.6rem;
+    }
+
+
+    .technikkarte {
+
+        img {
+            margin-bottom: 0.5rem; /* weniger Abstand unter dem Bild */
+        }
+
+        .techniktext {
+            h3 {
+                padding: 0.25rem;
+            }
+
+            p {
+                padding: 0.25rem;
+            }
+        }
+    }
+
+    .technikpfeile {
+        padding: 0; /* kein Extra-Abstand um die Pfeile */
+
+    }
+
+    .technikpfeile svg {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+}
+
 
 @media (max-width: 375px) {
     .christianhintergrund {
         max-height: 200px;
         margin-top: 0;
     }
+
+    .technik,
+    .regeln {
+        padding-inline: 1rem; /* Karte wird breiter → Text braucht weniger Zeilen */
+    }
+}
+
+
+@media (max-width: 320px) {
+    .mainvolleyballvektor {
+        background-size: 285% auto;
+    }
+
+
 }
 
 @media (prefers-reduced-motion: reduce) {
