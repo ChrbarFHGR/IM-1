@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24">
+    <!--evenodd = innere Formen werden aus dem Kreis ausgeschnitten-->
+    <path fill="#142A3D" fill-rule="evenodd"
+          d="M0.7 12a11.3 11.3 0 1 0 22.6 0a11.3 11.3 0 1 0 -22.6 0z
+             M18.84 12.216A6.48 6.48 0 1 1 11.784 5.16a5.04 5.04 0 0 0 7.056 7.056z"/>
+</svg>

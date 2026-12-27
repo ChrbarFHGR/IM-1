@@ -7,18 +7,20 @@
 
     /*farben*/
     --primary-dark-color: #142A3D;
-    --primary-light-color: #8BABC5;
+    --primary-light-color: #66849e;
     --background-color: #FDFBF3;
     --volleyball-vektro-color: #D8E6F3;
     --technik-box-color: #142A3D;
     --technik-text-color: #D0E1F1;
     --background-text-color: #FDFBF3;
-    --primary-box-color: #8BABC5;
+    --primary-box-color: #66849e;
     --white-color: #FFFFFF;
     --black-to-white: #000000;
     --primary-dark-primary-light: #142A3D;
     --button-background: #FDFBF3;
     --button-text: #142A3D;
+    --hover-text: #070f15;
+    --hover-pfeil: #b6daf4;
     --schatten: 0 8px 20px rgba(0, 0, 0, 0.30);
 
     /*abstände*/
@@ -30,11 +32,10 @@
 
     /*schriften*/
     --f-logo: 900 60px 'Psilograph', sans-serif;
-    --f-titel: 900 44.7cqi 'Psilograph', sans-serif; /*cqi= an containtergrösse angepasst*/
-    --f-menu: 400 30px 'Inter', sans-serif;
+    --f-titel: 900 min(35.76vw, 536px) 'Psilograph', sans-serif;
     --f-heading-2: 700 clamp(2.5rem, 6vw, 80px) 'Inter', sans-serif; /*clamps für handy*/
     --f-heading-3: 700 clamp(1.35rem, 3vw, 42px) 'Inter', sans-serif;
-    --f-paragraph: 400 clamp(0.875rem, 1.5vw, 22px) 'Inter', sans-serif;
+    --f-paragraph: 400 clamp(1rem, 1.5vw, 22px)/1.3 'Inter', sans-serif;
 }
 
 
@@ -43,15 +44,17 @@
     --primary-light-color: #142A3D;
     --background-color: #142A3D;
     --volleyball-vektro-color: #314A5F;
-    --technik-box-color: #8BABC5;
+    --technik-box-color: #66849e;
     --technik-text-color: #000000;
     --background-text-color: #FDFBF3;
     --primary-box-color: #FDFBF3;
     --white-color: #FFFFFF;
     --black-to-white: #FFFFFF;
-    --primary-dark-primary-light: #8BABC5;
+    --primary-dark-primary-light: #66849e;
     --button-background: #FDFBF3;
     --button-text: #142A3D;
+    --hover-text: #b6daf4;
+    --hover-pfeil: #070f15;
     --schatten: 0 8px 20px rgba(0, 0, 0, 0.30);
 }
 
@@ -72,7 +75,7 @@ main { /* der eigentliche Seitenhintergrund */
     background-color: var(--background-color);
 }
 
-section {
+main {
     h2 {
         font: var(--f-heading-2);
     }
@@ -119,7 +122,7 @@ section {
 
             &:hover {
                 font-weight: bold;
-                color: var(--primary-dark-color);
+                color: var(--hover-text);
             }
         }
     }
@@ -143,8 +146,7 @@ section {
             left: 0.25rem;
             width: 1.75rem;
             height: 1.75rem;
-            border-radius: 50%;
-            background-color: #142A3D; /* fest, damit er in beiden Modi dunkel bleibt */
+            background: url("../img/mond.svg") center / contain no-repeat;
             transform: translateY(-50%);
             transition: transform 0.3s;
         }
@@ -157,6 +159,7 @@ section {
 }
 
 [data-theme="dark"] #toggle-theme::after {
+    background-image: url("../img/sonne.svg");
     transform: translate(2.25rem, -50%); /* kreis rutscht nach rechts */
 }
 
@@ -176,12 +179,12 @@ section {
     width: 80vw;
     max-width: 1200px;
     margin: auto; /*margin überall gleich gross*/
-    container-type: inline-size;
 
     h1 {
         white-space: nowrap;
         font: var(--f-titel);
         letter-spacing: var(--ls-titel);
+
     }
 }
 
@@ -201,7 +204,7 @@ section {
 .impressumtitel {
 
     h1 {
-        font-size: 38cqi;
+        font-size: min(30.4vw, 456px);
 
     }
 }
@@ -273,8 +276,10 @@ section {
     display: grid;
     grid-template-columns: repeat(3, 1fr); /* 3 gleich breite Spalten */
     gap: var(--ga-medium);
+}
 
-
+.kartetext {
+    padding: clamp(0.5rem, 1vw, 1rem);
 }
 
 .regelnkarten {
@@ -374,7 +379,7 @@ section {
         cursor: pointer;
 
         &:hover {
-            color: var(--primary-light-color);
+            color: var(--hover-pfeil);
         }
     }
 }
@@ -397,23 +402,23 @@ section {
     --zoom: 1; /* Vergrösserung von Feld und Spielern, 1 = normal, damit ichs nacher in mediaquerys alles grösser machen kann */
     background-color: #8BABC5;
     border-radius: 24px;
-    container-type: inline-size;
     position: relative;
     box-shadow: var(--schatten);
 }
 
 .feldbild {
     display: block;
-    width: calc(55cqi * var(--zoom));
+    width: calc(55% * var(--zoom));
     margin-inline: auto;
 }
 
 .spieler {
     position: absolute;
     /* Position wird von der Mitte aus mitvergrössert */
-    left: calc(50cqi + (var(--x) * 1cqi - 50cqi) * var(--zoom)); /*1cqi gibt der Zahl aus dem HTML die Einheit */
-    top: calc(var(--y) * 1cqi * var(--zoom));
-    width: calc(8.7cqi * var(--zoom));
+    left: calc(50% + (var(--x) - 50%) * var(--zoom));
+    top: 0;
+    margin-top: calc(var(--y) * var(--zoom)); /* margin in % richtet sich nach der Breite, darum nicht top */
+    width: calc(8.7% * var(--zoom));
     background: none;
     border: none;
     padding: 0;
@@ -424,6 +429,37 @@ section {
         width: 90%;
         filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
     }
+}
+
+/* Positionen der Spieler auf dem Feld */
+.aussenvorne {
+    --x: 34%;
+    --y: 7%;
+}
+
+.mittevorne {
+    --x: 45.5%;
+    --y: 7.1%;
+}
+
+.diavorne {
+    --x: 56%;
+    --y: 7.1%;
+}
+
+.liberohinten {
+    --x: 34%;
+    --y: 24%;
+}
+
+.aussenhinten {
+    --x: 45.5%;
+    --y: 26%;
+}
+
+.passeurhinten {
+    --x: 56%;
+    --y: 24%;
 }
 
 .spielerinfo {
@@ -458,7 +494,7 @@ section {
     opacity: 1; /* bei Hover, Tab-Taste oder Antippen sichtbar */
 }
 
-/*-------------------------------------Start von das Team-----------------------------*/
+/*-------------------------------------ende von das Team-----------------------------*/
 
 /*-------------------------------------ende der Startseite---------------------------------------------------------*/
 
@@ -605,7 +641,7 @@ section {
 
     p {
         padding-top: 0;
-        color: var(--technik-text-color);
+        color: var(--white-color);
     }
 }
 
@@ -752,7 +788,6 @@ section {
 /*-------------------------------------start von impressum ----------------------------------------------------------*/
 .impressummain {
     position: relative;
-    container-type: inline-size;
     overflow: hidden;
     isolation: isolate;
 }
@@ -760,16 +795,21 @@ section {
 .elipse {
     position: absolute;
     z-index: -1;
-    left: calc(var(--x) * 1cqi);
-    top: calc(var(--y) * 1cqi);
-    width: 100cqi;
+    width: 100%;
     aspect-ratio: 1;
     background: radial-gradient(closest-side, var(--volleyball-vektro-color), transparent);
 }
 
+.elipseoben {
+    top: 0;
+    left: 40%;
+    margin-top: -30%; /* schiebt die Elipse nach oben hinaus */
+}
+
 .elipseunten {
-    top: auto; /* top von .elipse aufheben */
-    bottom: calc(var(--y) * 1cqi); /* von unten gemessen → bleibt immer am unteren Rand */
+    bottom: 0; /* bleibt immer am unteren Rand */
+    left: -30%;
+    margin-bottom: -30%; /* schiebt die Elipse nach unten hinaus */
 }
 
 address {
@@ -783,6 +823,10 @@ address {
     max-width: 800px;
     margin: auto;
     color: var(--black-to-white);
+
+    a {
+        color: var(--black-to-white);
+    }
 
     h2 {
         font: var(--f-heading-3);
@@ -844,7 +888,7 @@ footer {
         text-decoration: none;
 
         &:hover {
-            color: var(--primary-dark-color);
+            color: var(--hover-text);
         }
     }
 
@@ -857,7 +901,6 @@ footer {
     border-top: 1px solid var(--white-color);
     font: var(--f-paragraph);
     padding-top: 1.5rem;
-    opacity: 0.8;
 }
 
 /*-------------------------------------ende vom footer--------------------------------------------------*/
@@ -896,13 +939,13 @@ footer {
         }
 
         #toggle-theme { /* Switch kleiner */
-            width: 3rem;
-            height: 1.5rem;
+            width: 3.5rem;
+            height: 1.75rem;
 
             &::after {
-                width: 1.1rem;
-                height: 1.1rem;
-                left: 0.2rem;
+                width: 1.45rem;
+                height: 1.45rem;
+                left: 0.15rem;
             }
         }
     }
@@ -913,7 +956,7 @@ footer {
     }
 
     [data-theme="dark"] #toggle-theme::after {
-        transform: translate(1.5rem, -50%); /* kürzerer Weg, weil der Switch kleiner ist */
+        transform: translate(1.75rem, -50%); /* kürzerer Weg, weil der Switch kleiner ist */
     }
 
     .ballmitschrift {
