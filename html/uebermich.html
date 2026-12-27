@@ -12,9 +12,12 @@
 <header class="videoheader">
     <video class="headervideo" autoplay muted loop playsinline
            poster="../img/headervideoposter.png" aria-hidden="true"> <!--screenreader soll es überspringen-->
+        <source src="../video/headervideo.webm" type="video/webm">
         <source src="../video/headervideo.mp4" type="video/mp4">
+        <p>Dein Browser kann dieses Video nicht abspielen.
+            <a href="../video/headervideo.mp4">Video herunterladen</a></p>
     </video>
-    <nav class="topnav"> <!--Menubar mit Volleyball, Übermich und Kontakt-->
+    <nav class="topnav" aria-label="Hauptnavigation"> <!--Menubar mit Volleyball, Übermich und Kontakt-->
         <ul>
             <li><a href="../index.html" class="logo">Volleyball</a></li>
             <li><a href="uebermich.html">Über mich</a></li>
@@ -37,11 +40,11 @@
         <img src="../img/volleyballoutlinemitte.svg" alt="">
         <img src="../img/volleyballoutlineunten.svg" alt="">
     </div>
-    <section> <!--kurzer text über mich plus bild von mir-->
+    <div> <!--kurzer text über mich plus bild von mir-->
         <article class="christianbox">
             <div class="christiantext">
                 <h2>Christian</h2>
-                <p>Ich heisse Christian Bartholet, bin 22 Jahre alt und wohne in Weesen im Kanton St.Gallen. Zur Zeit
+                <p>Ich heisse Christian Bartholet, bin 22 Jahre alt und wohne in Weesen im Kanton St. Gallen. Zur Zeit
                     studiere ich Multimedia Production an der Fachhochschule Graubünden in Chur. Volleyball ist schon
                     seit
                     Jahren meine grösste Leidenschaft. Ich trainiere fünf- bis siebenmal pro Woche, dazu kommen zwei bis
@@ -55,20 +58,20 @@
                      class="christianbild">
             </div>
         </article>
-    </section>
+    </div>
 
     <section class="laufbahn"> <!--meine laufbahn-->
         <h2>Meine Laufbahn</h2>
         <article class="deranfang">
             <img src="../img/anfang.png"
-                 alt="Zusehen bin ich mit 12 Jahren. Ich habe ein gelbes Trikot an und hole gerade zum Schlag aus im Volleyballtraining."
-                 class="anfangbild">
+                 alt="Zu sehen bin ich mit 12 Jahren. Ich habe ein gelbes Trikot an und hole gerade zum Schlag aus im Volleyballtraining."
+                 class="anfangbild" loading="lazy">
             <div class="deranfangtext">
                 <h3>Der Anfang - 2015</h3>
                 <p>
                     Angefangen hat alles in der 5. Klasse. Damals kam ein Coach aus dem benachbarten Näfels in unseren
                     Sportunterricht und spielte mit uns Volleyball. Das hat mich so sehr begeistert, dass ich danach
-                    jeden Dienstag und Samstagmorgen in Näfels ins Training ging. Dort feierte ich auch meinen ersten
+                    jeden Dienstag und Samstagmorgen nach Näfels ins Training ging. Dort feierte ich auch meinen ersten
                     Erfolg: Wir wurden Vize-Schweizermeister in der Kategorie U13.
                 </p>
             </div>
@@ -81,18 +84,18 @@
                     Nach der Primarschule wechselte ich an die Sportschule in Rapperswil und gleichzeitig auch den
                     Verein, zum TSV Jona. Dank eines gekürzten Stundenplans konnte ich nun siebenmal pro Woche
                     trainieren. In der Jugendförderung des TSV Jona konnte ich extrem viel lernen und schnell
-                    fortschritte machen. Zudem lernte ich dort viele Freunde kennen, die ich heute noch habe.
+                    Fortschritte machen. Zudem lernte ich dort viele Freunde kennen, die ich heute noch habe.
                 </p>
             </div>
             <img src="../img/tsvjona.png"
-                 alt="NOCHEINFÜLLEN"
+                 alt="Man sieht mich, als ich etwa 14 Jahre alt war, jubelnd in einem blauen Spielertrikot mit der Nummer 8."
                  class="tsvjonabild">
         </article>
 
         <article class="ntzjona">
             <img src="../img/ntzjona.png"
-                 alt="NOCHEINFÜLLEN"
-                 class="ntzjonabild">
+                 alt="Man sieht mich beim Schlagen eines Balls, im roten Trikot des NTZ-Jona."
+                 class="ntzjonabild" loading="lazy">
             <div class="ntzjonatext">
                 <h3>NTZ Jona - 2020</h3>
                 <p>
@@ -108,15 +111,15 @@
             <div class="volleynaefelstext">
                 <h3>Volley Näfels - 2023</h3>
                 <p>
-                    Seit nun drei Jahren Spiele ich als Profi bei Volley Näfels. Nach den Intensiven Jahren im NTZ
-                    durfte ich mit meinem Ursprungsverein das Debüt in der Höchsten Liga der Schweiz geben. Der Sport
+                    Seit nun drei Jahren spiele ich als Profi bei Volley Näfels. Nach den intensiven Jahren im NTZ
+                    durfte ich mit meinem Ursprungsverein das Debüt in der höchsten Liga der Schweiz geben. Der Sport
                     ist seit vielen Jahren zu einem festen Bestandteil in meinem Leben geworden und bereitet mir immer
                     noch extrem viel Spass.
                 </p>
             </div>
             <img src="../img/volleynaefels.png"
-                 alt="NOCHEINFÜLLEN"
-                 class="volleynaefelsbild">
+                 alt="Man sieht mich im gelb-grünen Trikot von Volley Näfels."
+                 class="volleynaefelsbild" loading="lazy">
         </article>
     </section>
 
@@ -127,14 +130,14 @@
         <p class="footerlogo">Volleyball</p> <!--ist nur name keine überschrift darum p-->
         <p>Volleyball-Projekt von Christian Bartholet</p>
     </div>
-    <nav class="botnav"> <!--Menuleiste mit Volleyball, Übermich, Kontakt-->
+    <nav class="botnav" aria-label="Fusszeile"> <!--Menuleiste mit Volleyball, Übermich, Kontakt-->
         <ul>
             <li><a href="../index.html">Start</a></li>
             <li><a href="uebermich.html">Über mich</a></li>
             <li><a href="kontakt.html">Kontakt</a></li>
         </ul>
         <ul>           <!--Eigene ul für Impressum soll nacher rechts von Volleyball usw. stehen in eigener Spalte-->
-            <li><a href="../html/impressum.html">Impressum</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
         </ul>
     </nav>
     <div class="footerunten">

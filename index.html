@@ -11,7 +11,8 @@
 </head>
 <body>
 <header>
-    <nav class="topnav"> <!--Menubar mit Volleyball, Übermich und Kontakt-->
+    <nav class="topnav" aria-label="Hauptnavigation">
+        <!--Menubar mit Volleyball, Übermich und Kontakt, label für screenreader-->
         <ul>
             <li><a href="index.html" class="logo">Volleyball</a></li>
             <li><a href="./html/uebermich.html">Über mich</a></li>
@@ -25,7 +26,7 @@
     </nav>
     <div class="ballmitschrift"> <!-- Parent mit Schrift und Bild vom Ball-->
         <div class="headertitelvolleyball"><h1>Volleyball</h1></div> <!--Grosser Volleyball Schriftzug-->
-        <img src="img/weich-beleuchtete-Hand-mit-Volleyball.png" alt="Eine Hand hält ein Volleyball"
+        <img src="img/handmitvolleyball.png" alt="Eine Hand hält ein Volleyball"
              class="titelbild">
         <!--alt=schriftzug fals bild nicht geladen werden kann-->
     </div>
@@ -37,14 +38,14 @@
         <h2>Die Regeln</h2>
         <div class="regelnplatz"> <!--Abteil für Karten-->
             <article class="regelnkarten"> <!--einzelne Regel Karte, das Feld-->
-                <img src="img/adobestock_volleyballhalle.png" alt="Ein Volleyballfeld in einer Halle">
+                <img src="img/adobestock_volleyballhalle.png" alt="Einen Volleyballfeld in einer Halle">
                 <div class="kartetext">
                     <h3>Das Feld</h3> <!--Titel-->
-                    <p>Ein Volleyballfeld ist 18 mal 9 Meter gross. Die Mittellinie teilt es in zwei <!--Text-->
+                    <p>Ein Volleyballfeld ist 18 mal 9 Meter gross. Die Mittellinie teilt es in zwei
                         gleiche Hälften, über ihr hängt das Netz: 2,43 Meter hoch bei Männern,
                         2,24 Meter bei Frauen. Drei Meter von der Mittellinie entfernt liegt die
                         Angriffslinie, Spieler der hinteren Reihe dürfen nur von dahinter angreifen.
-                        Die Linien gehören zum Feld, ein Ball auf der Linie zählt also als im Feld.</p>
+                        Die Linien gehören zum Feld, ein Ball auf der Linie zählt also als im Feld.</p> <!--Text-->
                 </div>
             </article>
 
@@ -65,7 +66,7 @@
                      alt="Eine Zähltafel steht auf einem Tisch in einer Sporthalle. Der Punktestand zeigt 10 zu 15.">
                 <div class="kartetext">
                     <h3>Die Punkte</h3> <!--Titel-->
-                    <p>Jeder Ballwechsel bringt einen Punkt. Die Mannschaft, die den Punkt gewinnt, darf als Nächstes
+                    <p>Jeder Ballwechsel bringt einen Punkt. Die Mannschaft, die den Punkt gewinnt, darf als nächstes
                         aufschlagen. Ein Satz endet, sobald ein Team 25 Punkte erreicht und mindestens zwei Punkte
                         Vorsprung hat. Gespielt wird auf drei Gewinnsätze. Steht es 2:2, entscheidet ein fünfter Satz
                         bis 15 Punkte, ebenfalls mit zwei Punkten Vorsprung. Wer zuerst drei Sätze gewinnt, gewinnt das
@@ -81,7 +82,8 @@
         <div class="technikplatz">
             <article class="technikkarte aktiv">     <!--einzelne Technik Karte, die Manchette-->
                 <img src="img/manchette.png"
-                     alt="Ein Volleyballspieler, spielt den Ball mit gestreckten Armen vor seinem Körper.">
+                     alt="Ein Volleyballspieler, spielt den Ball mit gestreckten Armen vor seinem Körper."
+                     loading="lazy">
                 <div class="techniktext">
                     <h3>Die Manchette</h3>  <!--Titel-->
                     <p>Bei der Manchette werden die Arme gestreckt und die Unterarme zu einer flachen Fläche
@@ -110,7 +112,8 @@
 
             <article class="technikkarte">     <!--einzelne Technik Karte, der Pass -->
                 <img src="img/pass.png"
-                     alt="Ein Volleyballspieler, spielt den Ball mit ausgestrekten Armen über seinem Kopf zu seinem Mitspieler.">
+                     alt="Ein Volleyballspieler, spielt den Ball mit ausgestreckten Armen über seinem Kopf zu seinem Mitspieler."
+                     loading="lazy">
                 <div class="techniktext">
                     <h3>Der Pass</h3>  <!--Titel-->
                     <p>Beim 10-Finger-Pass wird der Ball über der Stirn mit beiden Händen gespielt. Die Finger bilden
@@ -139,7 +142,7 @@
 
             <article class="technikkarte">     <!--einzelne Technik Karte, der Schlag-->
                 <img src="img/schlag.png"
-                     alt="Ein Volleyballspieler, schlägt im Sprung einen Ball übers Netz.">
+                     alt="Ein Volleyballspieler, schlägt im Sprung einen Ball übers Netz." loading="lazy">
                 <div class="techniktext">
                     <h3>Der Schlag</h3>  <!--Titel-->
                     <p>Beim Schlag, auch Smash oder Angriff genannt, läuft der Spieler mit einem Anlauf ans Netz und
@@ -168,7 +171,8 @@
 
             <article class="technikkarte">     <!--einzelne Technik Karte, der Block-->
                 <img src="img/block.png"
-                     alt="Zwei Volleyballspieler springen am Netz hoch und blockieren mit ausgestreckten Armen den Ball am Netz.">
+                     alt="Zwei Volleyballspieler springen am Netz hoch und blockieren mit ausgestreckten Armen den Ball am Netz."
+                     loading="lazy">
                 <div class="techniktext">
                     <h3>Der Block</h3>  <!--Titel-->
                     <p>Beim Block springen ein bis drei Spieler direkt am Netz hoch und strecken die Arme mit
@@ -197,7 +201,8 @@
             </article>
             <article class="technikkarte">     <!--einzelne Technik Karte, der Aufschlag-->
                 <img src="img/aufschlag.png"
-                     alt="Ein Spieler schlägt den Ball von der Grundlinie aus übers Netz und eröffnet somit das Spiel.">
+                     alt="Ein Spieler schlägt den Ball von der Grundlinie aus übers Netz und eröffnet somit das Spiel."
+                     loading="lazy">
                 <div class="techniktext">
                     <h3>Der Aufschlag</h3>  <!--Titel-->
                     <p>Der Aufschlag eröffnet jeden Ballwechsel. Der Spieler steht hinter der Grundlinie, wirft den Ball
@@ -228,55 +233,55 @@
     <section class="team"> <!--Bereich mit dem team-->
         <h2>Das Team</h2>
         <div class="teamplatz">
-            <img src="img/adobestockfeld.png" alt="ein Volleyballfeld" class="feldbild">
-            <button type="button" class="spieler" style="--x: 34cqi; --y: 7cqi;"> <!--Aussenangreifer vorne links-->
+            <img src="img/adobestockfeld.png" alt="ein Volleyballfeld" class="feldbild" loading="lazy">
+            <button type="button" class="spieler" style="--x: 34; --y: 7;"> <!--Aussenangreifer vorne links-->
                 <img src="img/aussen1.svg" alt="">
                 <span class="spielerinfo">
-            <strong>Aussenangreifer</strong> <!--schreibt text fett-->
-            Der Aussenangreifer greift meistens über die linke Seite des Netzes an. Er ist ein Allrounder: Neben dem Angriff übernimmt er zusammen mit dem Libero einen grossen Teil der Annahme und spielt auch in der Verteidigung eine wichtige Rolle. Weil er oft hohe Bälle bekommt, muss er auch gegen einen gut gestellten Block Punkte machen können.
-        </span>
+                        <strong>Aussenangreifer</strong> <!--schreibt text fett-->
+                        Der Aussenangreifer greift meistens über die linke Seite des Netzes an. Er ist ein Allrounder: Neben dem Angriff übernimmt er zusammen mit dem Libero einen grossen Teil der Annahme und spielt auch in der Verteidigung eine wichtige Rolle. Weil er oft hohe Bälle bekommt, muss er auch gegen einen gut gestellten Block Punkte machen können.
+                </span>
             </button> <!--button damit man es auf dem Handy auch antippen kann-->
 
-            <button type="button" class="spieler" style="--x: 45.5cqi; --y: 7.1cqi;">
+            <button type="button" class="spieler" style="--x: 45.5; --y: 7.1;">
                 <!--Mittelblocker vorne in der mitte-->
                 <img src="img/mitte.svg" alt="">
                 <span class="spielerinfo">
-            <strong>Mittelblocker</strong>
-            Der Mittelblocker spielt in der Mitte des Netzes. Seine wichtigste Aufgabe ist der Block: Er bewegt sich seitlich am Netz entlang und hilft auf beiden Seiten beim Blocken. Im Angriff spielt er schnelle, kurze Bälle, die der Passeur ihm knapp über das Netz zuspielt. In der hinteren Reihe wird er meistens durch den Libero ersetzt.
-        </span>
+                    <strong>Mittelblocker</strong>
+                    Der Mittelblocker spielt in der Mitte des Netzes. Seine wichtigste Aufgabe ist der Block: Er bewegt sich seitlich am Netz entlang und hilft auf beiden Seiten beim Blocken. Im Angriff spielt er schnelle, kurze Bälle, die der Passeur ihm knapp über das Netz zuspielt. In der hinteren Reihe wird er meistens durch den Libero ersetzt.
+                </span>
             </button>
 
-            <button type="button" class="spieler" style="--x: 56cqi; --y: 7.1cqi;">
+            <button type="button" class="spieler" style="--x: 56; --y: 7.1;">
                 <!--Diagnoalangreiffer vorne rechts-->
                 <img src="img/dia.svg" alt="">
                 <span class="spielerinfo">
-            <strong>Diagonalangreifer</strong>
-            Der Diagonalangreifer steht im Feld diagonal zum Passeur und greift meistens über die rechte Seite an, oft auch aus der hinteren Reihe. Er ist häufig der stärkste Angreifer des Teams und soll viele Punkte machen. In der Annahme wird er meistens entlastet, damit er sich ganz auf den Angriff konzentrieren kann. Am Netz blockt er die gegnerischen Aussenangreifer.
-        </span>
+                     <strong>Diagonalangreifer</strong>
+                    Der Diagonalangreifer steht im Feld diagonal zum Passeur und greift meistens über die rechte Seite an, oft auch aus der hinteren Reihe. Er ist häufig der stärkste Angreifer des Teams und soll viele Punkte machen. In der Annahme wird er meistens entlastet, damit er sich ganz auf den Angriff konzentrieren kann. Am Netz blockt er die gegnerischen Aussenangreifer.
+                </span>
             </button>
 
-            <button type="button" class="spieler" style="--x: 34cqi; --y: 24cqi;"> <!--Libero hinten links-->
+            <button type="button" class="spieler" style="--x: 34; --y: 24;"> <!--Libero hinten links-->
                 <img src="img/libero.svg" alt="">
                 <span class="spielerinfo">
-            <strong>Libero</strong>
-           Der Libero ist ein Spezialist für Annahme und Verteidigung und trägt ein andersfarbiges Trikot. Er spielt nur in der hinteren Reihe und darf weder angreifen, blocken noch aufschlagen. Er ersetzt meistens den Mittelblocker, wenn dieser nach hinten rotiert, und darf beliebig oft ein- und ausgewechselt werden. Seine Aufgabe ist es, möglichst viele Bälle sauber anzunehmen.
-        </span>
+                    <strong>Libero</strong>
+                    Der Libero ist ein Spezialist für Annahme und Verteidigung und trägt ein andersfarbiges Trikot. Er spielt nur in der hinteren Reihe und darf weder angreifen, blocken noch aufschlagen. Er ersetzt meistens den Mittelblocker, wenn dieser nach hinten rotiert, und darf beliebig oft ein- und ausgewechselt werden. Seine Aufgabe ist es, möglichst viele Bälle sauber anzunehmen.
+                </span>
             </button>
 
-            <button type="button" class="spieler" style="--x: 45.5cqi; --y: 26cqi;"> <!--aussenangreifer hinten mitte-->
+            <button type="button" class="spieler" style="--x: 45.5; --y: 26;"> <!--aussenangreifer hinten mitte-->
                 <img src="img/aussen2.svg" alt="">
                 <span class="spielerinfo">
-            <strong>Aussenangreifer</strong>
-            Der Aussenangreifer greift meistens über die linke Seite des Netzes an. Er ist ein Allrounder: Neben dem Angriff übernimmt er zusammen mit dem Libero einen grossen Teil der Annahme und spielt auch in der Verteidigung eine wichtige Rolle. Weil er oft hohe Bälle bekommt, muss er auch gegen einen gut gestellten Block Punkte machen können.
-        </span>
+                    <strong>Aussenangreifer</strong>
+                    Der Aussenangreifer greift meistens über die linke Seite des Netzes an. Er ist ein Allrounder: Neben dem Angriff übernimmt er zusammen mit dem Libero einen grossen Teil der Annahme und spielt auch in der Verteidigung eine wichtige Rolle. Weil er oft hohe Bälle bekommt, muss er auch gegen einen gut gestellten Block Punkte machen können.
+                </span>
             </button>
 
-            <button type="button" class="spieler" style="--x: 56cqi; --y: 24cqi;"> <!--passeur hinten rechts-->
+            <button type="button" class="spieler" style="--x: 56; --y: 24;"> <!--passeur hinten rechts-->
                 <img src="img/passeur.svg" alt="">
                 <span class="spielerinfo">
-            <strong>Passeur</strong>
-            Der Passeur ist der Spielmacher der Mannschaft. Er spielt meistens den zweiten Ball und verteilt die Bälle an die Angreifer. Dabei entscheidet er, wer angreift, und versucht, den gegnerischen Block zu täuschen. Er braucht ein gutes Spielverständnis, eine genaue Technik und muss schnell entscheiden können. Fast jeder Angriff läuft über ihn.
-        </span>
+                    <strong>Passeur</strong>
+                    Der Passeur ist der Spielmacher der Mannschaft. Er spielt meistens den zweiten Ball und verteilt die Bälle an die Angreifer. Dabei entscheidet er, wer angreift, und versucht, den gegnerischen Block zu täuschen. Er braucht ein gutes Spielverständnis, eine genaue Technik und muss schnell entscheiden können. Fast jeder Angriff läuft über ihn.
+                </span>
             </button>
         </div>
     </section>
@@ -288,7 +293,7 @@
         <p class="footerlogo">Volleyball</p> <!--ist nur name keine überschrift darum p-->
         <p>Volleyball-Projekt von Christian Bartholet</p>
     </div>
-    <nav class="botnav"> <!--Menuleiste mit Volleyball, Übermich, Kontakt-->
+    <nav class="botnav" aria-label="Fusszeile"> <!--Menuleiste mit Volleyball, Übermich, Kontakt-->
         <ul>
             <li><a href="index.html">Start</a></li>
             <li><a href="./html/uebermich.html">Über mich</a></li>

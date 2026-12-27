@@ -395,7 +395,7 @@ section {
 
 .teamplatz {
     --zoom: 1; /* Vergrösserung von Feld und Spielern, 1 = normal, damit ichs nacher in mediaquerys alles grösser machen kann */
-    background-color: var(--primary-light-color);
+    background-color: #8BABC5;
     border-radius: 24px;
     container-type: inline-size;
     position: relative;
@@ -411,8 +411,8 @@ section {
 .spieler {
     position: absolute;
     /* Position wird von der Mitte aus mitvergrössert */
-    left: calc(50cqi + (var(--x) - 50cqi) * var(--zoom));
-    top: calc(var(--y) * var(--zoom));
+    left: calc(50cqi + (var(--x) * 1cqi - 50cqi) * var(--zoom)); /*1cqi gibt der Zahl aus dem HTML die Einheit */
+    top: calc(var(--y) * 1cqi * var(--zoom));
     width: calc(8.7cqi * var(--zoom));
     background: none;
     border: none;
@@ -421,7 +421,8 @@ section {
 
     img {
         display: block;
-        width: 100%;
+        width: 90%;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
     }
 }
 
@@ -759,8 +760,8 @@ section {
 .elipse {
     position: absolute;
     z-index: -1;
-    left: var(--x);
-    top: var(--y);
+    left: calc(var(--x) * 1cqi);
+    top: calc(var(--y) * 1cqi);
     width: 100cqi;
     aspect-ratio: 1;
     background: radial-gradient(closest-side, var(--volleyball-vektro-color), transparent);
@@ -768,9 +769,14 @@ section {
 
 .elipseunten {
     top: auto; /* top von .elipse aufheben */
-    bottom: var(--y); /* von unten gemessen → bleibt immer am unteren Rand */
+    bottom: calc(var(--y) * 1cqi); /* von unten gemessen → bleibt immer am unteren Rand */
 }
 
+address {
+    font: var(--f-paragraph);
+    padding-bottom: var(--ga-medium);
+
+}
 
 .impressumtext {
     padding: clamp(2rem, 5vw, 6rem);
@@ -778,7 +784,8 @@ section {
     margin: auto;
     color: var(--black-to-white);
 
-    h3 {
+    h2 {
+        font: var(--f-heading-3);
         padding-bottom: var(--ga-small);
     }
 
@@ -1103,8 +1110,6 @@ footer {
 
         button {
             padding: 0.75rem 1.25rem;
-            background-color: var(--primary-dark-color); /* dunkler Button wie im Design */
-            color: var(--background-color);
         }
     }
 
